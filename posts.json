@@ -164,17 +164,6 @@
       "updated": 1796109774933
     },
     {
-      "id": "howto-publish",
-      "slug": "how-i-post-on-this-blog",
-      "title": "How I post on this blog (a note to myself)",
-      "cat": "howto",
-      "date": "2026-11-29",
-      "mood": "",
-      "cover": "",
-      "status": "draft",
-      "body": "<p>This draft is only visible in Write mode. It's a reminder of how posting works.</p><h2>Writing a new entry</h2><ol><li>Scroll to the bottom of the blog and tap <strong>Write</strong>.</li><li>Unlock with my GitHub username, repository name and GitHub key.</li><li>Tap <strong>New entry</strong>, pick the entry type, and start writing.</li><li>Tap <strong>Publish</strong>. The post goes live for everyone in about a minute.</li></ol><h2>Good to know</h2><ul><li><strong>Save as draft</strong> keeps an entry hidden from visitors.</li><li>Unsaved writing is kept on this device, so closing the editor by accident is fine.</li><li>Tap <strong>Lock</strong> when I'm on a shared computer.</li></ul><p>Delete this note whenever I like.</p>"
-    },
-    {
       "id": "emx4dasey",
       "title": "What does \"unemployment\" feels like?",
       "cat": "daily",
