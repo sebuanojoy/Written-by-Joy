@@ -156,12 +156,12 @@
       "slug": "welcome-to-my-journal",
       "title": "Welcome to my journal!",
       "cat": "diary",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "mood": "excited",
       "cover": "",
       "status": "published",
       "body": "<p>Hi, I'm Joy. Welcome to my personal blog! This is the corner of the internet where I write things down: how my days go, the small lessons I pick up at work, step-by-step guides for things I've figured out, and the thoughts that don't fit anywhere else.</p><p>You'll find four kinds of entries here:</p><ul><li><strong>Daily entries</strong> — short notes on what today looked like.</li><li><strong>How-tos</strong> — practical guides, mostly from my work as a virtual assistant and a storyteller.</li><li><strong>Thoughts</strong> — longer pieces on things I want to talk about.</li><li><strong>Dear diary</strong> — the softer, more personal pages.</li></ul><blockquote>Write it down. Even the small days count.</blockquote><p>Thanks for stopping by. Pull up a chair and stay a while. I hope you'll find peace here with me.</p>",
-      "updated": 1796106477029
+      "updated": 1796109774933
     },
     {
       "id": "howto-publish",
