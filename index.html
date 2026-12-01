@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>Written by Joy</title>
+<meta name="description" content="Daily entries, how-tos, thoughts and diary pages by Joy Andrei Sebuano.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style id="page-css">
+/* Layout: a pink stationery journal. A soft masthead (sticky note, script title, letter bundle),
+   a sage menu band with scalloped edges, then letter cards on the left and a keepsake sidebar on the right. */
+:root{
+  --bg:#f6e8e3; --check:rgba(226,170,176,.16); --paper:#fbf4ee; --paper2:#f3e3dc; --card:#fdf8f3; --ink:#5b3f42; --muted:#8c6e70; --line:#ecd8cf;
+  --wine:#c26b79; --wine-ink:#fff7f3; --blush:#f4d6d3; --sage:#a7b088; --sage-d:#7f8a62; --sage-ink:#fdf8f1; --twine:#b48b5e; --ok:#5f8a5a;
+  --script:"Sacramento","Brush Script MT",cursive;
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --body:"Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
+  --read:"Lora",Georgia,"Times New Roman",serif;
+  --shadow:0 10px 26px -18px rgba(120,60,64,.45);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1f1718; --check:rgba(226,140,150,.05); --paper:#271d1f; --paper2:#302427; --card:#2b2022; --ink:#f1e2dc; --muted:#bfa29f; --line:#43312f;
+  --wine:#e9a0ab; --wine-ink:#2a1215; --blush:#47292d; --sage:#69734f; --sage-d:#a6b285; --sage-ink:#f3efe2; --twine:#a3805a; --ok:#93c28b;
+  --shadow:0 12px 28px -18px rgba(0,0,0,.8); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1f1718; --check:rgba(226,140,150,.05); --paper:#271d1f; --paper2:#302427; --card:#2b2022; --ink:#f1e2dc; --muted:#bfa29f; --line:#43312f;
+  --wine:#e9a0ab; --wine-ink:#2a1215; --blush:#47292d; --sage:#69734f; --sage-d:#a6b285; --sage-ink:#f3efe2; --twine:#a3805a; --ok:#93c28b;
+  --shadow:0 12px 28px -18px rgba(0,0,0,.8); color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;
+  background-color:var(--bg);background-image:linear-gradient(90deg,var(--check) 50%,transparent 50%),linear-gradient(var(--check) 50%,transparent 50%);background-size:30px 30px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--blush)}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+button{font-family:inherit}
+.deco{position:absolute;pointer-events:none}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 .85rem/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 15px;border-radius:999px;transition:border-color .2s,background .2s,transform .15s}
+.btn:hover{border-color:var(--wine)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--wine);border-color:var(--wine);color:var(--wine-ink)}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.sm{padding:8px 12px;font-size:.8rem}
+.btn.danger{color:#b4233a;border-color:color-mix(in srgb,#b4233a 40%,var(--line))}
+.btn[disabled]{opacity:.55;cursor:default}
+.iconbtn{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;font-size:1rem;text-decoration:none}
+.iconbtn:hover{color:var(--wine);background:color-mix(in srgb,var(--wine) 10%,transparent)}
+.mcard .iconbtn{border:1px solid var(--line);background:var(--card)}
+
+/* top strip */
+.strip{background:var(--blush);font-size:.8rem}
+.strip .in{display:flex;align-items:center;gap:4px;min-height:42px}
+.strip .note{margin-right:auto;font-family:var(--read);font-style:italic;color:var(--ink);display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.strip .note .hrt{color:var(--wine);font-style:normal}
+.sfield{display:flex;align-items:center;overflow:hidden;width:0;transition:width .3s}
+.sfield.open{width:min(220px,46vw)}
+.sfield input{width:100%;font:inherit;font-size:.82rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
+/* masthead */
+.mast{position:relative;background:var(--paper);overflow:hidden}
+.mast .in{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr) 230px;align-items:center;gap:20px;padding-block:22px 26px}
+.mt{text-align:center;position:relative;z-index:1}
+.mt h1{font-family:var(--script);color:var(--wine);font-size:clamp(4rem,9vw,7.2rem);line-height:.95;font-weight:400;letter-spacing:0}
+@media(min-width:861px){.mt h1{white-space:nowrap;font-size:clamp(3.6rem,6.6vw,6.4rem)}}
+.mt p{font-family:var(--read);color:var(--ink);font-size:.98rem;max-width:34ch;margin:4px auto 0}
+.mt .bow{display:block;margin:2px auto 6px;width:150px;height:22px;color:var(--sage-d)}
+.sticky{position:relative;justify-self:start;width:170px;min-height:160px;background:#f8edda;color:#5b4a3a;transform:rotate(-4deg);box-shadow:0 12px 22px -14px rgba(90,60,40,.55);padding:30px 16px 16px 56px;font-family:var(--script);font-size:1.45rem;line-height:1.05}
+.sticky::before{content:"";position:absolute;top:-10px;left:50%;width:74px;height:22px;transform:translateX(-50%) rotate(3deg);background:color-mix(in srgb,var(--wine) 35%,transparent);opacity:.8}
+.sticky svg{position:absolute;left:12px;bottom:14px;width:40px;height:100px}
+.sticky::after{content:"";position:absolute;right:0;bottom:0;border-width:0 0 16px 16px;border-style:solid;border-color:transparent transparent var(--paper) #e8d8bd}
+.bundle{justify-self:end;width:230px;height:170px;transform:rotate(4deg)}
+.mast .fl{position:absolute;width:42px;height:42px}
+@media(max-width:860px){.mast .in{grid-template-columns:1fr;padding-block:22px}.sticky,.bundle{display:none}}
+
+/* menu band */
+.band{position:relative;background:var(--sage);color:var(--sage-ink);margin-block:8px}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:8px;background-repeat:repeat-x;background-size:16px 8px}
+.band::before{top:-8px;background-image:radial-gradient(circle at 8px 8px,var(--sage) 7.2px,transparent 7.8px)}
+.band::after{bottom:-8px;background-image:radial-gradient(circle at 8px 0,var(--sage) 7.2px,transparent 7.8px)}
+.band nav{display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px;border-block:1px dashed color-mix(in srgb,var(--sage-ink) 45%,transparent);margin-block:4px}
+.band nav::-webkit-scrollbar{display:none}
+.band nav button{flex:none;font:400 1.22rem var(--display);color:var(--sage-ink);background:none;border:0;cursor:pointer;padding:6px 18px;position:relative;white-space:nowrap}
+.band nav button+button::before{content:"";position:absolute;left:-2px;top:25%;bottom:25%;border-left:1px dashed color-mix(in srgb,var(--sage-ink) 40%,transparent)}
+.band nav button[aria-current="true"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.band nav button[aria-current="true"]::after{content:"♡";position:absolute;top:0;right:4px;font-size:.7rem;font-family:var(--body)}
+@media(max-width:860px){.band nav{flex-wrap:wrap;justify-content:center;gap:0 2px;overflow:visible}.band nav button{padding:4px 10px;font-size:1.08rem}.band nav button+button::before{display:none}}
+@media(max-width:400px){.band nav button{padding:3px 8px;font-size:1rem}}
+
+/* body layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:26px;align-items:start;padding-block:30px 20px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);position:relative}
+
+/* letter cards */
+.letters{display:grid;gap:22px}
+.lt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:24px 26px 22px;align-items:center}
+.clip{position:absolute;left:18px;top:-14px;width:18px;height:46px;color:var(--wine);z-index:2}
+.pic{all:unset;cursor:pointer;display:block;aspect-ratio:1;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;clip-path:var(--torn);filter:saturate(.9) sepia(.12)}
+.lt .tx{display:flex;flex-direction:column;gap:7px;min-width:0;padding-right:44px}
+.date{font-size:.76rem;color:var(--sage-d);font-weight:500}
+.date .tag{color:var(--muted);font-weight:400}
+.lt h3{font-size:1.85rem;color:var(--wine);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.lt h3 button{all:unset;cursor:pointer;text-wrap:balance}
+.lt h3 button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lt h3 button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.lt h3 svg{width:22px;height:22px;flex:none;margin-top:6px;stroke-width:1.4}
+.lt p{font-family:var(--read);font-size:.92rem;color:var(--ink);opacity:.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pill{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font:500 .78rem var(--body);background:var(--blush);color:var(--wine);border:0;border-radius:6px;padding:6px 12px;cursor:pointer;margin-top:4px}
+.pill:hover{filter:brightness(.97)}
+.sprig{position:absolute;right:18px;bottom:16px;width:34px;height:84px}
+.draft-tag{font-size:.7rem;font-weight:600;color:#8a5a00;background:#f8e7c2;border-radius:999px;padding:2px 8px;margin-left:6px}
+@media(max-width:600px){.lt{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:22px 16px 18px}.lt .tx{padding-right:0}.lt h3{font-size:1.5rem}.sprig{display:none}.lt p{-webkit-line-clamp:2}}
+
+/* stamp shown when an entry has no picture */
+.stampbox{width:100%;height:100%;padding:7px;background:radial-gradient(circle,transparent 3.2px,#f2cfcd 3.7px) -5px -5px/10px 10px;transform:rotate(-3deg)}
+.stampbox>div{width:100%;height:100%;background:#f2cfcd;border:1px solid rgba(160,80,90,.25);display:grid;place-items:center;align-content:center;color:#9e4b59;text-align:center}
+.stampbox svg{width:34%;height:auto}
+.stampbox b{font-family:var(--display);font-weight:400;font-size:2.3rem;line-height:1}
+.stampbox span{font-size:.66rem;font-weight:500}
+@media(max-width:600px){.stampbox b{font-size:1.6rem}.stampbox svg{display:none}}
+
+.pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pager button{min-width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--ink);font:500 .86rem var(--body);cursor:pointer;padding:0 8px}
+.pager button[aria-current="true"]{background:var(--blush);color:var(--wine)}
+.pager button.nx{border-radius:999px}
+.pager span{color:var(--muted)}
+.results{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
+.results b{color:var(--ink);font-weight:500}
+.empty{padding:40px 22px;text-align:center;color:var(--muted);display:grid;gap:6px;justify-items:center}
+.empty b{font-family:var(--display);font-weight:400;font-size:1.8rem;color:var(--wine)}
+
+/* sidebar */
+aside{display:grid;gap:30px}
+.sb{padding:30px 22px 22px;text-align:center}
+.tabh{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font:400 1.15rem/1 var(--display);padding:7px 18px 8px;border-radius:5px;white-space:nowrap;background:var(--sage);color:var(--sage-ink)}
+.tabh.pink{background:var(--blush);color:var(--wine)}
+.me{width:150px;height:150px;margin:4px auto 14px;border-radius:50%;overflow:hidden;border:5px solid var(--paper);box-shadow:0 0 0 1px var(--line);background:var(--blush)}
+.me img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.sb p{font-family:var(--read);font-size:.9rem}
+.sb .bow{width:54px;height:16px;color:var(--wine);margin:10px auto 0;display:block}
+.curr{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px;text-align:left;font-size:.84rem}
+.curr li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}
+.curr li::before{content:"♥";color:var(--wine);font-size:.75rem;line-height:1.9}
+.curr b{font-weight:500;color:var(--wine)}
+.play{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;background:var(--blush);border-radius:8px;padding:12px;text-align:left;text-decoration:none;color:var(--ink)}
+.vinyl{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,var(--wine) 0 7px,#2b2224 7.5px 11px,#3a2f31 11.5px 13px,#2b2224 13.5px 18px,#3a2f31 18.5px 19.5px,#2b2224 20px);animation:spin 6s linear infinite paused}
+.play:hover .vinyl{animation-play-state:running}
+@keyframes spin{to{transform:rotate(1turn)}}
+.play b{font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.15;display:block}
+.play small{font-size:.76rem;color:var(--wine);font-weight:500}
+.memo{background:#f8edda;color:#5b4a3a;padding:22px 20px 20px;transform:rotate(-2deg);box-shadow:0 12px 22px -14px rgba(90,60,40,.55);position:relative;font-family:var(--read);font-size:.9rem;display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;align-items:end}
+.memo::before{content:"";position:absolute;top:-9px;left:24px;width:64px;height:20px;transform:rotate(-6deg);background:color-mix(in srgb,var(--sage) 70%,transparent)}
+.memo i{display:block;margin-bottom:2px}
+.memo svg{width:52px;height:80px}
+.owner-hint{font-size:.76rem;color:var(--muted);font-style:italic}
+@media(max-width:900px){aside{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px 18px}}
+
+/* reading */
+.read{padding:30px clamp(18px,5vw,54px) 36px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--muted);background:none;border:0;cursor:pointer;padding:4px 0;margin-bottom:12px}
+.back:hover{color:var(--wine)}
+.read h1{font-size:clamp(2.3rem,5vw,3.4rem);color:var(--wine);margin:8px 0 6px}
+.read .cover{margin:20px 0 4px}
+.read .cover img{width:100%;display:block;border-radius:6px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.78rem;color:var(--sage-d);font-weight:500}
+.meta .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.prose{font-family:var(--read);font-size:1.07rem;line-height:1.85;margin-top:18px}
+.prose>*+*{margin-top:1em}
+.prose h2{font-family:var(--display);font-size:1.9rem;color:var(--wine);margin-top:1.3em}
+.prose h3{font-family:var(--display);font-size:1.45rem;margin-top:1.1em}
+.prose blockquote{margin:1.2em 0;padding:10px 18px;border-left:3px solid var(--sage);background:color-mix(in srgb,var(--sage) 12%,transparent);font-style:italic}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose li+li{margin-top:.3em}
+.prose li::marker{color:var(--wine)}
+.prose a{color:var(--wine);text-underline-offset:3px}
+.prose img{max-width:100%;border-radius:6px;display:block;margin-inline:auto}
+.prose hr{border:0;text-align:center;margin:1.8em 0}
+.prose hr::after{content:"✿  ✿  ✿";color:var(--wine);letter-spacing:.3em}
+.prose p:first-child::first-letter{font-family:var(--script);float:left;font-size:4.6em;line-height:.75;padding:10px 10px 0 0;color:var(--wine)}
+.sign{text-align:right;font-family:var(--script);font-size:2.4rem;color:var(--wine);margin-top:22px;line-height:1}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;border-top:1px dashed var(--line);padding-top:18px}
+.nav2 button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;min-width:0}
+.nav2 button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.nav2 small{font-size:.74rem;color:var(--muted)}
+.nav2 b{font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--wine);overflow-wrap:anywhere;line-height:1.2}
+.nav2 .nx{text-align:right}
+.owner-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.about{padding:34px clamp(18px,5vw,48px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:center}
+.about .me{width:200px;height:200px;margin:0}
+.about h1{font-family:var(--script);font-size:4rem;color:var(--wine);line-height:1}
+.about p{font-family:var(--read);font-size:1rem;margin-top:10px}
+@media(max-width:640px){.about{grid-template-columns:1fr;text-align:center}.about .me{margin:0 auto}.about .owner-row{justify-content:center}}
+
+/* footer */
+footer.band{margin-top:30px;margin-bottom:0}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;align-items:center;font-family:var(--read);font-size:.84rem;padding-block:12px calc(14px + env(safe-area-inset-bottom,0px));text-align:center}
+.writelink{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:4px;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+.writelink:hover{opacity:1}
+
+/* owner bar */
+.obar{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#4a3336;color:#fbefe9;border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 24px)}
+.obar span{font-size:.8rem;opacity:.85}
+.obar .btn{border-color:transparent}
+body.owner{padding-bottom:90px}
+
+/* modal + editor */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));background:rgba(60,30,34,.45);backdrop-filter:blur(4px)}
+.mcard{position:relative;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow)}
+.mcard h3{font-size:2rem;margin-bottom:4px;color:var(--wine)}
+.mcard h4{font-size:1.3rem;margin:18px 0 8px;color:var(--wine)}
+.mcard .sub{color:var(--muted);font-size:.86rem;margin-bottom:16px}
+.mx{position:absolute;right:12px;top:12px}
+.fld{display:grid;gap:5px;margin-bottom:12px}
+.fld label{font-size:.78rem;font-weight:500;color:var(--muted)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:.9rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-width:0}
+.fld textarea{resize:vertical;min-height:70px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--wine);outline-offset:0;border-color:transparent}
+.fld .hint{font-size:.75rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;margin-bottom:8px}
+.crow input{font:inherit;font-size:.86rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.chk{display:flex;gap:10px;align-items:center;font-size:.86rem;margin:4px 0 14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--wine);margin:0}
+.msg{font-size:.85rem;min-height:1.3em;margin-top:8px}
+.msg.err{color:#b4233a}
+.msg.ok{color:var(--ok)}
+.phrow{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.phrow img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:1px solid var(--line)}
+
+.ed{position:fixed;inset:0;z-index:55;background:var(--paper);overflow:auto;padding-top:env(safe-area-inset-top,0px)}
+.ed-top{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ed-top .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
+.ed-top .st{margin-right:auto;font-size:.82rem;color:var(--muted)}
+.ed-body{max-width:760px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 120px}
+.ed-title{width:100%;font:400 clamp(2.2rem,5vw,3.2rem)/1.05 var(--display);color:var(--wine);background:transparent;border:0;border-bottom:1px dashed var(--line);padding:6px 0 10px;resize:none;overflow:hidden}
+.ed-title:focus{outline:none;border-bottom-color:var(--wine)}
+.ed-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}
+@media(max-width:620px){.ed-meta{grid-template-columns:1fr 1fr}}
+.cover-ed{display:flex;align-items:center;gap:12px;margin:8px 0 4px;flex-wrap:wrap}
+.cover-ed img{width:120px;height:68px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.tools{position:sticky;top:60px;z-index:1;display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:14px}
+.tools button{min-width:36px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;display:inline-grid;place-items:center;font-size:.86rem;padding:0 8px}
+.tools button:hover{background:var(--paper2)}
+.tools .sep{width:1px;background:var(--line);margin:4px 2px}
+.linkbox{display:flex;gap:6px;margin-top:6px}
+.linkbox[hidden]{display:none}
+.linkbox input{flex:1;font:inherit;font-size:.88rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.editor{min-height:50vh;margin-top:12px;padding:6px 2px;outline:none}
+.editor:empty::before{content:attr(data-ph);color:var(--muted);font-style:italic}
+.editor.prose p:first-child::first-letter{all:unset}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:80;background:#4a3336;color:#fbefe9;padding:11px 18px;border-radius:999px;font-size:.86rem;font-weight:500;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.pg{animation:fade .35s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ---------- café menu: visitors pick a cup before reading ---------- */
+html.cafe-open,html.cafe-open body{overflow:hidden}
+.cafe{position:fixed;inset:0;z-index:90;overflow:auto;padding:max(18px,env(safe-area-inset-top,0px)) 16px max(18px,env(safe-area-inset-bottom,0px));
+  background-color:#f7e1df;background-image:linear-gradient(90deg,var(--check) 50%,transparent 50%),linear-gradient(var(--check) 50%,transparent 50%);background-size:28px 28px;
+  display:flex;transition:opacity .6s ease,visibility .6s}
+.cafe>.menu{margin:auto;flex:none}
+.cafe.bye{opacity:0;visibility:hidden}
+.menu{position:relative;width:min(980px,100%);background:#fbeeee;border-radius:200px 200px 22px 22px/90px 90px 22px 22px;padding:26px clamp(16px,3.4vw,40px) 0;
+  box-shadow:0 30px 60px -34px rgba(120,50,60,.55);color:#6b4448;overflow:hidden;animation:menuin .8s cubic-bezier(.2,.8,.2,1)}
+.menu::before{content:"";position:absolute;inset:10px 10px 36px;border:1.6px dashed #e6b8bb;border-radius:192px 192px 16px 16px/84px 84px 16px 16px;pointer-events:none}
+@keyframes menuin{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.menu .doodle{position:absolute;color:#d9a8a3;opacity:.75;pointer-events:none}
+.menu-head{position:relative;text-align:center;display:grid;justify-items:center;gap:2px}
+.menu-head .ribbon{width:54px;height:38px;color:#e7a2a9;margin-bottom:-6px;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-8deg)}}
+.menu-head h1{font-family:var(--script);font-weight:400;font-size:clamp(3rem,7vw,4.6rem);line-height:1;color:#b86a74;margin:0}
+.menu-head .sub{font-size:.82rem;color:#a07476;margin-top:-2px}
+.menu-head h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3.4vw,2.3rem);color:#8f4f57;margin:10px 0 0;display:flex;align-items:center;gap:10px}
+.menu-head h2 svg{width:22px;height:22px;fill:#e7a2a9;stroke:none}
+.menu-head .ask{font-family:var(--read);font-style:italic;color:#9a7072;font-size:.98rem}
+.drinks{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;margin:16px 0 8px}
+.drink{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px 12px;border-radius:20px;transition:background .25s,transform .25s;position:relative}
+.drink:hover,.drink:focus-visible{background:rgba(255,255,255,.65);transform:translateY(-3px)}
+.drink:focus-visible{outline:2px dashed #c97a85;outline-offset:2px}
+.drink .mug{width:118px;height:108px;grid-row:span 4;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.drink:hover .mug{transform:rotate(-6deg) scale(1.06)}
+.drink b{font-family:var(--display);font-weight:400;font-size:1.32rem;line-height:1.1;color:#8f4f57}
+.drink .tl{font-size:.8rem;color:#9a7072;line-height:1.35}
+.drink .pair{font-size:.72rem;color:#7f8a62}
+.drink .price{display:flex;align-items:center;gap:5px;font-family:var(--display);font-size:1.15rem;color:#b86a74}
+.drink .price svg{width:13px;height:13px;fill:#efb3b6;stroke:none}
+.menu-foot{position:relative;text-align:center;font-family:var(--read);font-style:italic;font-size:.88rem;color:#a07476;padding:6px 0 14px}
+.hearts{position:relative;height:30px;margin:0 calc(-1 * clamp(16px,3.4vw,40px));background:#f0bfc3;
+  background-image:radial-gradient(circle at 14px 0,#fbeeee 10px,transparent 10.6px);background-size:28px 30px;background-repeat:repeat-x}
+.hearts::after{content:"♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡";position:absolute;left:0;right:0;bottom:3px;text-align:center;color:#fff;font-size:.72rem;letter-spacing:.7em;white-space:nowrap;overflow:hidden}
+/* brewing */
+.brew{position:relative;display:grid;justify-items:center;gap:10px;padding:20px 0 26px;text-align:center;min-height:380px;align-content:center}
+.brew[hidden],.drinks[hidden]{display:none}
+.stage{position:relative;width:230px;height:250px}
+.stage .mug{position:absolute;left:0;bottom:0;width:230px;height:210px}
+.pour{position:absolute;left:102px;top:-6px;width:9px;height:96px;border-radius:9px;background:var(--pc,#7a4a35);transform-origin:top;transform:scaleY(0);opacity:.92}
+.brewing .pour{animation:pour 2.2s ease-in-out forwards}
+@keyframes pour{0%{transform:scaleY(0)}18%{transform:scaleY(1)}78%{transform:scaleY(1);opacity:.92}100%{transform:scaleY(1) translateY(60px);opacity:0}}
+.stage .surf{transform-box:fill-box;transform-origin:center;transform:scale(.25);opacity:0;transition:transform 2s ease,opacity .6s}
+.brewing .surf,.ready .surf{transform:scale(1);opacity:1}
+.stage .art{opacity:0;transition:opacity .8s .2s}
+.ready .art{opacity:1}
+.steam{position:absolute;left:62px;top:4px;width:110px;height:90px;opacity:0;transition:opacity .8s}
+.ready .steam{opacity:1}
+.steam path{fill:none;stroke:#d9a8a3;stroke-width:3;stroke-linecap:round;opacity:.7;animation:steam 2.6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:-.9s}.steam path:nth-child(3){animation-delay:-1.7s}
+@keyframes steam{0%{transform:translateY(14px);opacity:0}40%{opacity:.75}100%{transform:translateY(-16px);opacity:0}}
+.brew .status{font-family:var(--display);font-size:1.6rem;color:#8f4f57;min-height:1.3em}
+.brew .note{font-size:.86rem;color:#9a7072;max-width:40ch}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#efc6c8;transition:background .3s}
+.dots i.on{background:#c97a85}
+.brew .go{display:inline-flex;align-items:center;gap:8px;font:500 .9rem var(--body);background:#c26b79;color:#fff7f3;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;box-shadow:0 12px 22px -12px rgba(150,60,70,.8);transition:transform .2s}
+.brew .go:hover{transform:translateY(-2px)}
+.brew .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.brew .again{all:unset;cursor:pointer;font-size:.8rem;color:#a07476;text-decoration:underline;text-underline-offset:3px}
+.brew .acts{display:grid;justify-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:.5s;pointer-events:none}
+.ready .acts{opacity:1;transform:none;pointer-events:auto}
+/* flying cup + reading cup */
+.flycup{position:fixed;z-index:95;pointer-events:none;transition:transform .9s cubic-bezier(.5,-.3,.3,1.2);transform-origin:top left}
+.cup{position:fixed;z-index:45;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center}
+.cup[hidden]{display:none}
+.cup>button{all:unset;cursor:pointer;position:relative;width:78px;height:78px;border-radius:50%;background:conic-gradient(#c97a85 calc(var(--lv,1)*360deg),#f3dcdc 0);display:grid;place-items:center;box-shadow:0 12px 26px -14px rgba(120,50,60,.7);transition:transform .25s}
+.cup>button::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fdf6f2}
+.cup>button:hover{transform:rotate(-8deg) scale(1.05)}
+.cup>button:focus-visible{outline:2px dashed #c97a85;outline-offset:3px}
+.cup .mug{position:relative;width:58px;height:52px;margin-top:6px}
+.cup .steam{left:16px;top:-30px;width:40px;height:34px;opacity:var(--st,1)}
+.cup .steam path{stroke-width:2.2}
+.cup .tip{position:absolute;right:0;bottom:90px;width:230px;background:#fdf6f2;border:1px solid #ecd0cc;border-radius:16px;padding:12px 14px;box-shadow:0 18px 34px -20px rgba(120,50,60,.6);font-size:.82rem;color:#6b4448;display:grid;gap:6px;text-align:left}
+.cup .tip[hidden]{display:none}
+.cup .tip b{font-family:var(--display);font-weight:400;font-size:1.2rem;color:#8f4f57;line-height:1.1}
+.cup .tip .row{display:flex;gap:8px;flex-wrap:wrap}
+.cup .tip button{font:500 .74rem var(--body);border:1px solid #e3b9bc;background:#fff;color:#a2525f;border-radius:999px;padding:6px 11px;cursor:pointer}
+.cup .tip button:hover{background:#fbe7e7}
+body.owner .cup{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+:root[data-theme="dark"] .cup>button::before{background:#2a1d20}
+@media(max-width:760px){
+  .menu{border-radius:120px 120px 18px 18px/60px 60px 18px 18px;padding-top:20px}
+  .menu::before{border-radius:112px 112px 12px 12px/54px 54px 12px 12px}
+  .drinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+  .drink{grid-template-columns:1fr;justify-items:center;text-align:center;padding:8px 4px;gap:2px}
+  .drink .mug{grid-row:auto;width:84px;height:76px}
+  .drink b{font-size:1.08rem}
+  .drink .tl{font-size:.72rem}
+  .drink .pair{display:none}
+  .drink .price{font-size:.95rem}
+  .menu-head h1{font-size:2.7rem}
+  .menu-head h2{margin-top:6px}
+  .drinks{margin:10px 0 4px}
+  .cup>button{width:64px;height:64px}.cup .mug{width:48px;height:43px}
+}
+@media(prefers-reduced-motion:reduce){.cafe *{animation:none!important}.flycup{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- about page, fact jar, hearts ---------- */
+.more-me{margin:12px auto 0}
+.jarbox{padding-bottom:18px}
+.jarbtn{all:unset;cursor:pointer;display:block;margin:4px auto 0;width:86px;border-radius:18px;transition:transform .2s}
+.jarbtn:hover{transform:translateY(-3px) rotate(-3deg)}
+.jarbtn:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.jarbtn .jar{width:86px;height:104px;display:block}
+.jarbtn.shaking{animation:jarshake .55s ease}
+@keyframes jarshake{0%,100%{transform:none}20%{transform:rotate(-12deg) translateY(-4px)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg) translateY(-2px)}80%{transform:rotate(5deg)}}
+.jarbox .fact{font-family:var(--read);font-style:italic;font-size:.92rem;line-height:1.5;margin-top:8px;min-height:3em}
+.jarbox .fcount{display:block;font-size:.72rem;color:var(--muted);margin-top:6px}
+.pop{animation:popin .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes popin{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+
+.aboutx{padding:30px clamp(18px,4vw,44px) 26px;position:relative}
+.ab-hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:center}
+.polaroid{all:unset;cursor:pointer;position:relative;display:block;background:#fff;padding:10px 10px 34px;border-radius:4px;box-shadow:0 18px 30px -18px rgba(110,50,58,.55),0 0 0 1px #f0e0da;transform:rotate(-4deg);transition:transform .3s}
+.polaroid:hover{transform:rotate(-1deg) translateY(-3px)}
+.polaroid:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.polaroid .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--script);font-size:1.6rem;color:var(--wine);line-height:1}
+.polaroid .tape{position:absolute;top:-10px;left:50%;width:74px;height:22px;transform:translateX(-50%) rotate(3deg);background:rgba(167,176,136,.7)}
+.polaroid.hi{animation:wave .7s ease}
+@keyframes wave{0%,100%{transform:rotate(-4deg)}25%{transform:rotate(3deg) scale(1.04)}50%{transform:rotate(-6deg)}75%{transform:rotate(2deg)}}
+.ab-intro .hey{font-family:var(--read);font-style:italic;color:var(--muted)}
+.ab-intro h1{font-family:var(--script);font-weight:400;font-size:clamp(3.4rem,6vw,4.4rem);color:var(--wine);line-height:.9;margin:0 0 8px}
+.ab-intro p{font-family:var(--read);font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.tags span{font-size:.75rem;background:var(--blush);color:var(--wine);border-radius:999px;padding:4px 11px}
+.ab-intro .owner-row{margin-top:12px}
+.ab-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:26px 0 12px;font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--wine)}
+.ab-h small{font-family:var(--body);font-size:.74rem;color:var(--muted)}
+.favs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flip{all:unset;cursor:pointer;position:relative;display:block;height:150px;perspective:700px;transform:rotate(var(--r))}
+.flip:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:14px}
+.fc{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.9,.3,1.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center;box-sizing:border-box}
+.fc.front{background:var(--card);border:1.5px dashed #e6b8bb}
+.fc.front svg{width:52px;height:52px}
+.fc.front b{font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--ink);line-height:1.1}
+.fc.front small{font-size:.68rem;color:var(--muted)}
+.fc.back{background:var(--wine);color:var(--wine-ink);transform:rotateY(180deg);font-family:var(--read);font-size:.86rem;line-height:1.45}
+.flip[aria-pressed="true"] .front{transform:rotateY(-180deg)}
+.flip[aria-pressed="true"] .back{transform:rotateY(0)}
+.flip:hover .front{border-color:var(--wine)}
+.ab-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.stickers{display:flex;flex-wrap:wrap;gap:8px}
+.stk{all:unset;cursor:pointer;font-size:.76rem;font-weight:500;color:#6b4448;background:var(--c);padding:7px 12px;border-radius:999px;transform:rotate(var(--r));box-shadow:0 0 0 2px #fff,0 6px 12px -8px rgba(110,50,58,.6);transition:transform .2s}
+.stk:hover{transform:rotate(0) scale(1.06)}
+.stk.on{transform:rotate(0) scale(1.1);box-shadow:0 0 0 2px var(--wine),0 8px 14px -8px rgba(110,50,58,.7)}
+.stk:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.stk-note{margin-top:12px;font-family:var(--read);font-size:.9rem;color:var(--muted);min-height:1.5em}
+.stk-note b{color:var(--wine);font-weight:500}
+.story{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px dashed #e6b8bb;display:grid;gap:10px}
+.story li{position:relative;font-family:var(--read);font-size:.9rem;line-height:1.45}
+.story li::before{content:"♡";position:absolute;left:-27px;top:-1px;color:var(--wine);background:var(--paper);font-size:.9rem;line-height:1.4}
+.story b{display:block;font-family:var(--body);font-weight:500;font-size:.74rem;color:var(--sage-d)}
+.kw{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kw figure{margin:0;background:#faf1d9;padding:16px 18px;border-radius:4px;transform:rotate(var(--r));box-shadow:0 12px 20px -16px rgba(110,80,40,.7)}
+.kw blockquote{margin:0;font-family:var(--display);font-size:1.3rem;line-height:1.2;color:#6b4448}
+.kw figcaption{font-size:.74rem;color:var(--muted);margin-top:8px}
+.aboutx .sign{margin-top:18px}
+.loverow{display:flex;justify-content:center;margin:26px 0 4px}
+.lovebtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.86rem;color:var(--wine);border:1.5px dashed #e6b8bb;border-radius:999px;padding:9px 18px;transition:background .2s,transform .2s}
+.lovebtn:hover{background:var(--blush);transform:translateY(-2px)}
+.lovebtn:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.lovebtn .i{width:18px;height:18px;transition:transform .3s}
+.lovebtn[aria-pressed="true"]{background:var(--wine);color:var(--wine-ink);border-style:solid;border-color:var(--wine)}
+.lovebtn[aria-pressed="true"] .i{fill:currentColor;transform:scale(1.15)}
+.hburst{position:fixed;z-index:120;pointer-events:none;font-size:1.1rem;transform:translate(-50%,-50%);animation:hb .9s ease-out forwards}
+@keyframes hb{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}
+.barista{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
+.barista img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px #fff,0 0 0 4.5px #e6b8bb}
+.barista .bubble{position:relative;background:#fff;border-radius:16px;padding:7px 13px;font-family:var(--read);font-style:italic;font-size:.88rem;color:#8f4f57;box-shadow:0 8px 16px -12px rgba(120,50,60,.6);animation:popin .6s .4s both}
+.barista .bubble::before{content:"";position:absolute;left:-6px;top:50%;width:12px;height:12px;background:#fff;transform:translateY(-50%) rotate(45deg)}
+@media(max-width:760px){
+  .ab-hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px}
+  .polaroid{width:190px}
+  .tags,.ab-intro .owner-row{justify-content:center}
+  .favs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flip{height:140px}
+  .ab-two{grid-template-columns:1fr;gap:4px}
+  .barista .bubble{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}}
+
+/* ---------- portfolios, guestbook, private edit button ---------- */
+.ports{display:grid;gap:10px}
+.ticket{display:flex;align-items:center;gap:10px;text-align:left;text-decoration:none;color:var(--ink);background:#fbe3e3;border-radius:10px;padding:11px 14px;position:relative;transition:transform .2s}
+.ticket.t1{background:#e6ebd9}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--card);transform:translateY(-50%)}
+.ticket::before{left:-6px}.ticket::after{right:-6px}
+.ticket span{flex:1;min-width:0;display:grid}
+.ticket b{font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.1;color:var(--wine)}
+.ticket.t1 b{color:var(--sage-d)}
+.ticket small{font-size:.72rem;color:var(--muted)}
+.ticket .i{color:var(--wine);transition:transform .2s}
+.ticket:hover{transform:translateY(-2px) rotate(-1deg)}
+.ticket:hover .i{transform:translateX(3px)}
+.gbcard .pill{margin:10px auto 0;text-decoration:none}
+.fheart{all:unset;cursor:default;font:inherit}
+.flinks{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.flinks a{color:inherit;text-underline-offset:3px}
+.gb{padding:30px clamp(18px,4vw,44px) 26px;position:relative}
+.gb-head h1{font-family:var(--script);font-weight:400;font-size:clamp(3.2rem,6vw,4.2rem);color:var(--wine);line-height:.95;margin:0}
+.gb-head p{font-family:var(--read);max-width:56ch;margin-top:6px}
+.letter{margin-top:20px;background:repeating-linear-gradient(transparent 0 31px,#efd9d3 31px 32px),#fffaf6;border:1px solid var(--line);border-radius:10px;padding:18px 22px 20px;box-shadow:0 14px 26px -20px rgba(110,50,58,.55);transition:transform .5s ease,opacity .5s ease;transform-origin:top center}
+.letter.folding{transform:scaleY(.15) translateY(-40px);opacity:0}
+.letter .dear{display:block;font-family:var(--script);font-size:2rem;color:var(--wine);line-height:1.2}
+.letter textarea{width:100%;box-sizing:border-box;border:0;background:transparent;font-family:var(--read);font-size:1rem;line-height:32px;color:var(--ink);resize:vertical;min-height:192px;padding:0;outline:none}
+.letter textarea:focus-visible{outline:2px dashed #e6b8bb;outline-offset:4px}
+.letter .two{margin-top:10px}
+.stamps{border:0;padding:0;margin:6px 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stamps legend{font-size:.78rem;color:var(--muted);margin-bottom:6px;padding:0}
+.stamp{cursor:pointer;display:grid;justify-items:center;gap:2px}
+.stamp input{position:absolute;opacity:0;pointer-events:none}
+.stamp span{width:52px;height:60px;display:grid;place-items:center;background:#fff;outline:3px dotted #f1dcd7;outline-offset:-3px;box-shadow:0 0 0 1px #edd6d0;transition:transform .2s}
+.stamp span svg{width:34px;height:34px}
+.stamp small{font-size:.68rem;color:var(--muted)}
+.stamp:hover span{transform:rotate(-4deg)}
+.stamp input:checked+span{box-shadow:0 0 0 2px var(--wine);transform:rotate(-4deg) scale(1.06)}
+.stamp input:focus-visible+span{outline:2px solid var(--wine)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gb .msg a{color:var(--wine)}
+.gb-sent{text-align:center;padding:26px 10px 10px;animation:popin .5s ease}
+.gb-sent h2{font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--wine);margin:14px 0 4px}
+.gb-sent p{font-family:var(--read);margin-bottom:14px}
+.env-wrap{position:relative;width:200px;margin:0 auto;animation:fly 1.6s ease .2s both}
+.env{width:200px;height:130px;display:block}
+.estamp{position:absolute;right:12px;top:18px;width:34px;height:40px;display:grid;place-items:center;background:#fff;outline:2px dotted #f1dcd7;outline-offset:-2px;transform:rotate(6deg)}
+.estamp svg{width:24px;height:24px}
+@keyframes fly{0%{transform:translateY(20px) scale(.8);opacity:0}35%{transform:none;opacity:1}55%{transform:rotate(-3deg)}75%{transform:rotate(2deg)}100%{transform:none}}
+.gb-alt{margin-top:16px;font-size:.84rem;color:var(--muted);text-align:center}
+.gb-alt a{color:var(--wine)}
+.penfab{position:fixed;z-index:70;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;font:500 .84rem var(--body);color:var(--wine-ink);background:var(--wine);border:0;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 12px 24px -12px rgba(120,40,52,.7);transition:transform .2s}
+.penfab:hover{transform:translateY(-2px) rotate(-2deg)}
+.penfab .i{width:16px;height:16px}
+@media(max-width:760px){.penfab span{display:none}.penfab{padding:12px}}
+
+/* ================= cozy & compact: less scrolling everywhere ================= */
+/* café menu fits one screen */
+.cafe{padding:12px 12px max(12px,env(safe-area-inset-bottom,0px))}
+.menu{width:min(900px,100%);padding:14px clamp(14px,3vw,34px) 0;border-radius:160px 160px 20px 20px/60px 60px 20px 20px}
+.menu::before{inset:8px 8px 26px;border-radius:152px 152px 14px 14px/54px 54px 14px 14px}
+.menu .doodle{transform:scale(.8)}
+.menu-head{gap:0}
+.menu-head .ribbon{width:38px;height:26px;margin-bottom:-4px}
+.menu-head h1{font-size:clamp(2.4rem,5vw,3.3rem);line-height:.95}
+.barista{margin:4px 0 0;gap:8px}
+.barista img{width:36px;height:36px}
+.barista .bubble{font-size:.8rem;padding:5px 11px}
+.menu-head h2{font-size:clamp(1.3rem,2.4vw,1.6rem);margin:6px 0 0;gap:8px}
+.menu-head h2 svg{width:16px;height:16px}
+.menu-head .ask{font-size:.84rem}
+.drinks{gap:2px 12px;margin:8px 0 2px}
+.drink{grid-template-columns:84px minmax(0,1fr);gap:1px 10px;padding:6px 10px;border-radius:16px}
+.drink .mug{width:84px;height:77px}
+.drink b{font-size:1.14rem}
+.drink .tl{font-size:.76rem;line-height:1.3}
+.drink .pair{font-size:.68rem}
+.drink .price{font-size:.98rem}
+.menu-foot{font-size:.8rem;padding:2px 0 8px}
+.hearts{height:22px;background-size:22px 22px;background-image:radial-gradient(circle at 11px 0,#fbeeee 8px,transparent 8.6px)}
+.hearts::after{font-size:.6rem;bottom:2px}
+.brew{min-height:0;padding:10px 0 16px;gap:8px}
+.stage{width:190px;height:206px}
+.stage .mug{width:190px;height:174px}
+.pour{left:84px;height:80px}
+.steam{left:52px;width:90px;height:74px}
+.brew .status{font-size:1.4rem}
+@media(max-height:700px) and (min-width:761px){.drink .pair,.menu-foot{display:none}.menu-head .ribbon{display:none}}
+@media(max-width:760px){
+  .menu{border-radius:100px 100px 16px 16px/40px 40px 16px 16px;padding-top:12px}
+  .menu::before{border-radius:92px 92px 10px 10px/34px 34px 10px 10px}
+  .menu .doodle,.menu-head .ribbon,.menu-head .ask,.menu-foot{display:none}
+  .menu-head h1{font-size:2.35rem}
+  .barista img{width:30px;height:30px}
+  .barista .bubble{font-size:.72rem;padding:4px 9px}
+  .menu-head h2{font-size:1.25rem;margin-top:4px}
+  .drinks{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;margin:6px 0 6px}
+  .drink{padding:6px 2px;gap:0}
+  .drink .mug{width:64px;height:59px}
+  .drink b{font-size:.86rem;line-height:1.15;margin-top:2px}
+  .drink .tl,.drink .price{display:none}
+  .stage{width:160px;height:174px}.stage .mug{width:160px;height:146px}.pour{left:71px;height:66px}.steam{left:44px;width:76px;height:62px}
+  .brew .status{font-size:1.25rem}
+  .brew .note{font-size:.8rem}
+}
+@media(max-width:360px){.drinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* top strip + masthead */
+.strip .in{min-height:34px}
+.mast .in{gap:16px;padding-block:12px 14px}
+@media(min-width:861px){.mast .in{grid-template-columns:150px minmax(0,1fr) 170px}}
+.mt h1{font-size:clamp(3rem,7vw,4.6rem)}
+@media(min-width:861px){.mt h1{font-size:clamp(3rem,5vw,4.4rem)}}
+.mt .bow{width:120px;height:18px;margin:0 auto 2px}
+.mt p{font-size:.9rem;margin-top:0}
+.sticky{width:138px;min-height:118px;padding:20px 10px 12px 44px;font-size:1.15rem}
+.sticky svg{left:8px;bottom:10px;width:30px;height:78px}
+.bundle{width:170px;height:126px}
+.mast .fl{width:30px;height:30px}
+@media(max-width:860px){.mast .in{padding-block:12px 10px}.mt h1{font-size:2.9rem}.mt p{font-size:.84rem}}
+.band{margin-block:6px}
+.band nav{padding-block:2px;margin-block:3px}
+.band nav button{font-size:1.08rem;padding:4px 14px}
+
+/* main column + letter cards */
+.layout{gap:20px;padding-block:20px 12px}
+@media(min-width:901px){.layout{grid-template-columns:minmax(0,1fr) 270px}}
+.letters{gap:16px}
+.lt{grid-template-columns:112px minmax(0,1fr);gap:18px;padding:16px 20px 15px}
+.lt .tx{gap:4px;padding-right:34px}
+.lt h3{font-size:1.5rem}
+.lt h3 svg{width:18px;height:18px;margin-top:4px}
+.lt p{font-size:.88rem;line-height:1.55;-webkit-line-clamp:2}
+.pill{padding:5px 11px;font-size:.74rem}
+.sprig{width:24px;height:60px;right:14px;bottom:12px}
+.stampbox b{font-size:1.8rem}
+@media(max-width:600px){.lt{grid-template-columns:78px minmax(0,1fr);gap:12px;padding:14px 14px 13px}.lt h3{font-size:1.3rem}.stampbox b{font-size:1.3rem}}
+
+/* sidebar: smaller keepsakes */
+aside{gap:24px}
+.sb{padding:22px 16px 15px}
+.tabh{top:-13px;font-size:1rem;padding:6px 14px 6px}
+.me{width:96px;height:96px;margin:2px auto 8px;border-width:4px}
+.sb p{font-size:.84rem;line-height:1.5}
+.sb .bow{display:none}
+.more-me{margin-top:8px}
+.ports{gap:8px}
+.ticket{padding:8px 12px}
+.ticket b{font-size:1.05rem}
+.jarbox{padding-bottom:13px}
+.jarbox .jarw,.jarbtn{width:60px}
+.jarbtn .jar{width:60px;height:72px}
+.jarbox .fact{font-size:.84rem;min-height:2.6em;margin-top:4px}
+.jarbox .fcount{margin-top:2px}
+.gbcard p{font-size:.82rem}
+.gbcard .pill{margin-top:6px}
+.memo{padding:14px 16px 12px;font-size:.84rem;grid-template-columns:minmax(0,1fr) 36px}
+.memo svg{width:36px;height:56px}
+.play{grid-template-columns:44px minmax(0,1fr);padding:9px}
+.vinyl{width:44px;height:44px}
+@media(max-width:900px){aside{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.sb{padding:20px 12px 12px}}
+@media(max-width:560px){aside{grid-template-columns:1fr;gap:22px}.me{width:80px;height:80px}.sb p{font-size:.78rem}.ticket{padding:7px 9px}.ticket b{font-size:.95rem}.ticket small{display:none}.memo{grid-column:1/-1}}
+
+/* about, guestbook, reading */
+.aboutx,.gb{padding:22px clamp(16px,3.4vw,34px) 20px}
+.ab-hero{grid-template-columns:160px minmax(0,1fr);gap:24px}
+.polaroid{padding:8px 8px 28px}
+.polaroid .cap{font-size:1.3rem}
+.ab-intro h1{font-size:clamp(2.8rem,5vw,3.6rem)}
+.ab-intro p{font-size:.94rem}
+.ab-h{margin:18px 0 8px;font-size:1.45rem}
+.flip{height:118px}
+.fc{padding:10px;gap:4px}
+.fc.front svg{width:40px;height:40px}
+.fc.front b{font-size:1.05rem}
+.fc.back{font-size:.8rem;line-height:1.4}
+.ab-two{gap:22px}
+.story{gap:6px}
+.story li{font-size:.86rem}
+.kw figure{padding:12px 14px}
+.kw blockquote{font-size:1.15rem}
+.gb-head h1{font-size:clamp(2.8rem,5vw,3.6rem)}
+.gb-head p{font-size:.92rem}
+.letter{margin-top:14px;padding:14px 18px 16px}
+.letter .dear{font-size:1.7rem}
+.letter textarea{min-height:128px}
+.stamps{margin:2px 0 10px}
+.stamp span{width:44px;height:50px}.stamp span svg{width:28px;height:28px}
+.read{padding:22px clamp(16px,4vw,44px) 26px}
+.read h1{font-size:clamp(2rem,4vw,2.8rem)}
+.prose{font-size:1.02rem;line-height:1.75;margin-top:12px}
+.loverow{margin:18px 0 2px}
+.sign{font-size:2rem;margin-top:14px}
+footer.band{margin-top:18px}
+footer .in{padding-block:8px calc(10px + env(safe-area-inset-bottom,0px));font-size:.8rem}
+@media(max-width:600px){.band nav{gap:0 2px}.band nav button{font-size:1rem;padding:3px 8px}.mast .fl{transform:scale(.7)}}
+@media(max-width:760px){.ab-hero{grid-template-columns:1fr;gap:14px}.polaroid{width:150px}.flip{height:112px}}
+</style>
+</head>
+<body>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 6.5 8.5 7 8.5-7"></path></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5Z"></path><path d="M14.5 6l3 3"></path></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></symbol>
+  <symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r=".8"></circle><circle cx="4.5" cy="12" r=".8"></circle><circle cx="4.5" cy="18" r=".8"></circle></symbol>
+  <symbol id="olist" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5h1.5v4M4 9h3M4 14.5c0-1 .8-1.5 1.5-1.5S7 13.5 7 14.3c0 1.2-3 2-3 3.7h3"></path></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M7 7H4v5h3l-1 5M17 7h-3v5h3l-1 5"></path></symbol>
+  <symbol id="clear" viewBox="0 0 24 24"><path d="M6 6h12M12 6l-3 13M4 20h8M15 14l5 5M20 14l-5 5"></path></symbol>
+  <symbol id="cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"></path></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"></path></symbol>
+  <symbol id="flower" viewBox="0 0 40 40"><g fill="#efb3b6" stroke="#d98d95" stroke-width=".8"><ellipse cx="20" cy="10" rx="6" ry="8"></ellipse><ellipse cx="20" cy="10" rx="6" ry="8" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" rx="6" ry="8" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" rx="6" ry="8" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" rx="6" ry="8" transform="rotate(288 20 20)"></ellipse></g><circle cx="20" cy="20" r="4" fill="#e9c27a"></circle></symbol>
+  <symbol id="sparkle" viewBox="0 0 20 20"><path d="M10 1c.6 4.6 1.9 7.5 9 9-7.1 1.5-8.4 4.4-9 9-.6-4.6-1.9-7.5-9-9 7.1-1.5 8.4-4.4 9-9Z" fill="currentColor"></path></symbol>
+  <symbol id="sprig" viewBox="0 0 34 84"><g fill="none" stroke="#9aa67c" stroke-width="1.3" stroke-linecap="round"><path d="M17 84C17 60 15 36 19 8"></path><path d="M17 62c-6-3-9-8-10-14M17.5 48c6-3 9-8 10-14M18 34c-5-3-7-7-8-12M18.5 22c4-2 6-5 7-10"></path></g><g fill="#f1c2c4" stroke="#d99aa1" stroke-width=".6"><circle cx="19" cy="7" r="3.2"></circle><circle cx="7" cy="47" r="3"></circle><circle cx="27.5" cy="33" r="3"></circle><circle cx="10" cy="21" r="2.6"></circle><circle cx="25.5" cy="11" r="2.6"></circle></g></symbol>
+  <symbol id="rose" viewBox="0 0 40 100"><g fill="none" stroke="#8f9a6e" stroke-width="1.4" stroke-linecap="round"><path d="M20 100V26"></path><path d="M20 70c-8-2-12-8-13-15 7 1 11 6 13 15ZM20 52c8-2 12-8 13-15-7 1-11 6-13 15Z" fill="#b6c095"></path></g><g stroke="#b85d6c" stroke-width="1"><path d="M20 30c-9 0-12-8-10-14 3 3 6 3 10 1 4 2 7 2 10-1 2 6-1 14-10 14Z" fill="#e7a2a9"></path><path d="M14 16c1-6 4-9 6-11 2 2 5 5 6 11-3 2-9 2-12 0Z" fill="#d97f8c"></path></g></symbol>
+  <symbol id="bow" viewBox="0 0 150 22"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 12h56M92 12h56"></path><path d="M75 12c-8-9-18-10-18-3s10 6 18 3c8 3 18 4 18-3s-10-6-18 3Z"></path><path d="M75 12l-7 9M75 12l7 9"></path></g><path d="M75 6.5 76 9l2.7.1-2.1 1.6.8 2.6L75 11.7l-2.4 1.6.8-2.6-2.1-1.6L74 9Z" fill="#e7a2a9"></path></symbol>
+  <symbol id="clipper" viewBox="0 0 18 46"><path d="M5 30V8a4 4 0 0 1 8 0v28a6 6 0 0 1-12 0V12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></symbol>
+</svg>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="seed">null</script>
+<script id="main-js">
+/* ============================================================
+   Written by Joy: a static blog that saves new posts to GitHub.
+   Visitors: the page reads posts.json and shows the entries.
+   Owner: "Write" unlocks with a GitHub token (kept only in this
+   browser). Saving updates posts.json in the repo through the
+   GitHub API, and GitHub Pages republishes the site.
+   ============================================================ */
+const DEFAULT_REPO = {owner: "sebuanojoy", repo: "Written-by-Joy", branch: "main"};
+const CATS = [
+  {id: "daily", label: "daily entries", nav: "daily"},
+  {id: "howto", label: "how-tos", nav: "how-tos"},
+  {id: "thoughts", label: "thoughts", nav: "thoughts"},
+  {id: "diary", label: "dear diary", nav: "diary"}
+];
+const SITE_DEFAULTS = {
+  title: "Written by Joy", tagline: "little pages for the days i want to remember",
+  topline: "small days, written down", sticky: "writing down the small days, one page at a time",
+  about: "", photo: "", currently: [], playlist: {t: "", u: ""}, note: "", home: "",
+  links: [{t: "VA portfolio", s: "admin & social media support", u: "https://sebuanojoy.github.io/joy-va-portfolio"}, {t: "media portfolio", s: "voice, video & words", u: "https://sebuanojoy.github.io/her-portfolio"}],
+  email: "sebuanojoy@gmail.com", formKey: "0615002e-4fca-4f21-8f22-2afe3b9413ef",
+  tags: ["broadcasting grad", "virtual assistant", "storyteller", "bulacan, ph"],
+  facts: [
+    "i graduated magna cum laude in broadcasting from bulacan state university.",
+    "i write stories on wattpad too, both creative pieces and news.",
+    "i'm diamond rank in valorant. wanna queue sometime?",
+    "ice cream is my answer to the philippine heat. cheese, chocolate or vanilla, all of it.",
+    "my playlist jumps from opm to kpop to anime openings.",
+    "my comfort reads: to all the boys i've loved before and the hunger games.",
+    "in college i was a head writer, a producer, a researcher and even a showbiz news anchor.",
+    "i won best scriptwriter at our school press conference back in 2019.",
+    "i've worked on documentaries like ang tanging ina and padaluyin.",
+    "i was named top 1 outstanding student at the baburugingling awards 2024.",
+    "i always have room for one more book or game recommendation."
+  ],
+  favs: [
+    {k: "reads", t: "favorite reads", b: "to all the boys i've loved before and the hunger games. i write on wattpad too!"},
+    {k: "game", t: "favorite game", b: "valorant! i'm diamond rank and i love playing with friends. wanna queue?"},
+    {k: "food", t: "favorite treat", b: "ice cream on a hot philippine day. cheese, chocolate, vanilla, name it!"},
+    {k: "music", t: "favorite music", b: "opm, kpop, western songs, even anime openings. let's jam sometime!"}
+  ],
+  wins: [
+    {t: "magna cum laude", s: "bulacan state university", y: "2026"},
+    {t: "dean's lister", s: "bulacan state university", y: "2025"},
+    {t: "top 1 outstanding student", s: "baburugingling awards", y: "2024"},
+    {t: "best psa award", s: "baburugingling awards", y: "2024"},
+    {t: "top 5 midya ng bayan", s: "baburugingling awards", y: "2024"},
+    {t: "president's lister", s: "bulacan state university", y: "2023"},
+    {t: "best scriptwriter", s: "school press conference", y: "2019"},
+    {t: "best technical head", s: "district press conference", y: "2019"}
+  ],
+  story: [
+    {y: "2019", t: "creative committee head, and best scriptwriter at our school press conference."},
+    {y: "2023–24", t: "college productions: documentaries, short films, a music video and a radio drama."},
+    {y: "2025", t: "interned at the philippine information agency in bulacan."},
+    {y: "2026", t: "graduated magna cum laude, then worked as an admin assistant iii at dict."},
+    {y: "now", t: "a virtual assistant and storyteller, writing little pages here."}
+  ],
+  quotes: [
+    {q: "You write with passion and love.", n: "Prof. Glenn Reynon, PhD"},
+    {q: "Don't let the fire in you burn out.", n: "Prof. Alfonso Delos Santos"}
+  ]
+};
+const PER_PAGE = 5;
+const FAV_ICONS = {
+  reads: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12c6-2 11-1 16 3v24c-5-4-10-5-16-3Z" fill="#f4c3c6"/><path d="M40 12c-6-2-11-1-16 3v24c5-4 10-5 16-3Z" fill="#fbe3e3"/><path d="M24 15v24M8 12v24M40 12v24" stroke="#b86a74" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M31 10v10l3-2 3 2V11" fill="#a7b088"/></svg>`,
+  game: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 16h20c6 0 9 6 9 13 0 6-4 8-7 5l-4-4H16l-4 4c-3 3-7 1-7-5 0-7 3-13 9-13Z" fill="#c9bde6"/><path d="M15 22v8M11 26h8" stroke="#6f5aa8" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="24" r="2.2" fill="#e88f9c"/><circle cx="36" cy="28" r="2.2" fill="#a7b088"/></svg>`,
+  food: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 24l7 19 7-19Z" fill="#e3c08e"/><path d="M19 27l9 4M18 31l11 4M21 37l5 2" stroke="#c8955c" stroke-width="1.2"/><circle cx="20" cy="18" r="7" fill="#f4c3c6"/><circle cx="28" cy="17" r="7" fill="#f7ecd8"/><circle cx="24" cy="11" r="6.5" fill="#8b5a44"/><circle cx="24" cy="5.5" r="2" fill="#e04f62"/></svg>`,
+  music: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 34V12l20-5v22" fill="none" stroke="#b86a74" stroke-width="3" stroke-linejoin="round"/><ellipse cx="13" cy="34" rx="6" ry="4.5" fill="#e88f9c"/><ellipse cx="33" cy="29" rx="6" ry="4.5" fill="#a7b088"/><path d="M18 17l20-5" stroke="#b86a74" stroke-width="3"/></svg>`
+};
+const jarSvg = `<svg class="jar" viewBox="0 0 80 96" aria-hidden="true"><rect x="22" y="6" width="36" height="10" rx="3" fill="#c9a27a"/><path d="M22 16h36v4c10 4 14 12 14 22v38c0 7-5 12-12 12H20c-7 0-12-5-12-12V42c0-10 4-18 14-22Z" fill="rgba(255,255,255,.55)" stroke="#e3b9bc" stroke-width="2"/><g class="slips"><rect x="20" y="62" width="14" height="9" rx="2" fill="#f4c3c6" transform="rotate(-14 27 66)"/><rect x="36" y="66" width="14" height="9" rx="2" fill="#f7ecd8" transform="rotate(10 43 70)"/><rect x="48" y="58" width="13" height="9" rx="2" fill="#dfe6cf" transform="rotate(-6 54 62)"/><rect x="26" y="74" width="14" height="9" rx="2" fill="#e9e1f3" transform="rotate(6 33 78)"/><rect x="42" y="78" width="14" height="9" rx="2" fill="#f4c3c6" transform="rotate(-10 49 82)"/><path d="M30 50c-3-3-7 0-4 3l4 3 4-3c3-3-1-6-4-3Z" fill="#e88f9c"/><path d="M50 44c-2-2-5 0-3 2l3 2 3-2c2-2-1-4-3-2Z" fill="#e7a2a9"/></g><path d="M16 34c-2 6-2 20 0 30" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M22 20h36" stroke="#d39a6c" stroke-width="2"/></svg>`;
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic = id => `<svg class="i"><use href="#${id}"></use></svg>`;
+const deco = (id, cls, style) => `<svg class="${cls}" aria-hidden="true"${style ? ` style="${style}"` : ""}><use href="#${id}"></use></svg>`;
+const app = $("#app");
+const ls = {get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} }};
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2800); }
+
+/* deckled photo edge, same every load */
+(() => { let s = 7; const r = () => { s = (s * 9301 + 49297) % 233280; return (s / 233280 * 2.4).toFixed(2); }; const n = 16, P = [];
+  for(let i = 0; i <= n; i++) P.push(`${(i / n * 100).toFixed(1)}% ${r()}%`);
+  for(let i = 1; i <= n; i++) P.push(`${(100 - r()).toFixed(2)}% ${(i / n * 100).toFixed(1)}%`);
+  for(let i = n - 1; i >= 0; i--) P.push(`${(i / n * 100).toFixed(1)}% ${(100 - r()).toFixed(2)}%`);
+  for(let i = n - 1; i > 0; i--) P.push(`${r()}% ${(i / n * 100).toFixed(1)}%`);
+  document.documentElement.style.setProperty("--torn", `polygon(${P.join(",")})`); })();
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const savedTheme = ls.get("blog-theme"); if(savedTheme) root.setAttribute("data-theme", savedTheme);
+const isDark = () => { const t = root.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+function toggleTheme(){ const n = isDark() ? "light" : "dark"; root.setAttribute("data-theme", n); ls.set("blog-theme", n); render(); }
+
+/* ---------- data ---------- */
+let DATA = {site: Object.assign({}, SITE_DEFAULTS), posts: []};
+let loaded = false, loadErr = "";
+const mergeSite = s => Object.assign({}, SITE_DEFAULTS, s || {});
+const inClaude = !!(window.claude && window.claude.use) || /(^|\.)claude\.ai$|claudeusercontent|anthropic/i.test(location.hostname);
+const seedData = (() => { try { const t = document.getElementById("seed")?.textContent; const d = t && JSON.parse(t); return d && Array.isArray(d.posts) ? d : null; } catch(e){ return null; } })();
+async function loadPosts(){
+  if(inClaude && seedData){ DATA = {site: mergeSite(seedData.site), posts: seedData.posts}; loaded = true; return; }
+  try {
+    const r = await fetch("posts.json?v=" + Date.now(), {cache: "no-store"});
+    if(!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    DATA = {site: mergeSite(d.site), posts: Array.isArray(d.posts) ? d.posts : []};
+  } catch(e){ if(seedData) DATA = {site: mergeSite(seedData.site), posts: seedData.posts}; else loadErr = "the entries couldn't be loaded. refresh the page to try again."; }
+  loaded = true;
+}
+const visible = () => DATA.posts.filter(p => owner || p.status !== "draft").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+const catLabel = id => (CATS.find(c => c.id === id) || {label: "entry"}).label;
+const textOf = html => { const d = document.createElement("div"); d.innerHTML = sanitize(html || ""); return (d.textContent || "").replace(/\s+/g, " ").trim(); };
+const excerpt = p => p.excerpt || (t => t.length > 200 ? t.slice(0, 197).replace(/\s+\S*$/, "") + "…" : t)(textOf(p.body));
+const minutes = p => Math.max(1, Math.round(textOf(p.body).split(" ").filter(Boolean).length / 220));
+const dt = s => { const d = new Date((s || "") + "T12:00:00"); return isNaN(d) ? new Date() : d; };
+const niceDate = s => dt(s).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}).toLowerCase();
+const longDate = s => dt(s).toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric", year: "numeric"}).toLowerCase();
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const slugify = s => String(s || "entry").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "entry";
+window._previews = {}; // pictures uploaded this session: path -> data URL (GitHub Pages takes a minute to serve new files)
+const imgSrc = u => window._previews[u] || okUrl(u, true);
+
+/* ---------- safe HTML: only simple formatting survives ---------- */
+const ALLOW = {P:[], BR:[], H2:[], H3:[], STRONG:[], B:[], EM:[], I:[], U:[], UL:[], OL:[], LI:[], BLOCKQUOTE:[], A:["href"], IMG:["src","alt"], HR:[], FIGURE:[], FIGCAPTION:[]};
+function okUrl(u, img){ u = String(u || "").trim(); if(/^https?:\/\//i.test(u)) return u; if(/^images\/[\w.\-\/]+$/i.test(u)) return u; if(img && /^\/_blob\/[\w-]+$/i.test(u)) return u; if(img && /^data:image\/(png|jpe?g|gif|webp);base64,/i.test(u)) return u; if(!img && /^mailto:/i.test(u)) return u; return ""; }
+function sanitize(html){
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+  const walk = node => {
+    [...node.childNodes].forEach(ch => {
+      if(ch.nodeType === 3) return;
+      if(ch.nodeType !== 1){ ch.remove(); return; }
+      let tag = ch.tagName;
+      if(tag === "DIV"){ const p = doc.createElement("p"); while(ch.firstChild) p.appendChild(ch.firstChild); ch.replaceWith(p); ch = p; tag = "P"; }
+      if(tag === "H1"){ const h = doc.createElement("h2"); while(ch.firstChild) h.appendChild(ch.firstChild); ch.replaceWith(h); ch = h; tag = "H2"; }
+      if(!ALLOW[tag]){ if(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","SVG","MATH","TEMPLATE"].includes(tag)){ ch.remove(); return; } walk(ch); ch.replaceWith(...ch.childNodes); return; }
+      [...ch.attributes].forEach(a => { if(!ALLOW[tag].includes(a.name)) ch.removeAttribute(a.name); });
+      if(tag === "A"){ const u = okUrl(ch.getAttribute("href")); if(u){ ch.setAttribute("href", u); ch.setAttribute("target", "_blank"); ch.setAttribute("rel", "noopener nofollow"); } else ch.removeAttribute("href"); }
+      if(tag === "IMG"){ const u = okUrl(ch.getAttribute("src"), true); if(!u){ ch.remove(); return; } ch.setAttribute("src", u); ch.setAttribute("loading", "lazy"); }
+      walk(ch);
+    });
+  };
+  const box = doc.body.firstChild; walk(box);
+  return box.innerHTML;
+}
+
+/* ---------- routing: #p-<slug> opens a post, #about opens the about page ---------- */
+let filt = "all", q = "", page = 1, searchOpen = false;
+const route = () => { const h = decodeURIComponent(location.hash.slice(1)); return h.startsWith("p-") ? {post: h.slice(2)} : h === "about" ? {about: true} : h === "guestbook" ? {guest: true} : {}; };
+addEventListener("hashchange", () => { if(checkWriteHash()) return; render(); jumpToContent(); });
+/* private door: only Joy uses yourblog/#write (or taps the footer heart 3 times) to open write mode */
+function checkWriteHash(){
+  if(location.hash !== "#write") return false;
+  clearHash(); render();
+  if(ART) enterArtEdit(); else if(!owner) openLogin();
+  return true;
+}
+const jumpToContent = () => { const b = $("#band"); if(b && scrollY > b.offsetTop) scrollTo(0, b.offsetTop - 10); };
+const clearHash = () => history.pushState("", "", location.pathname + location.search);
+
+function render(){
+  const r = route(), S = DATA.site;
+  const strip = `<div class="strip"><div class="in">
+      <span class="note"><span class="hrt">♥</span><span>${esc(S.topline)}</span></span>
+      <label class="sfield${searchOpen || q ? " open" : ""}" id="sfield"><input id="q" type="search" placeholder="search my entries" value="${esc(q)}" aria-label="Search entries"></label>
+      <button class="iconbtn" id="sbtn" type="button" aria-label="Search">${ic("search")}</button>
+      <a class="iconbtn" href="#guestbook" aria-label="Write in my guestbook">${ic("mail")}</a>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark">${ic(isDark() ? "sun" : "moon")}</button></div></div>`;
+  const mast = `<header class="mast">
+      ${deco("flower", "deco fl", "left:5%;top:14px;transform:rotate(-12deg)")}${deco("sparkle", "deco", "left:16%;top:28px;width:12px;height:12px;color:var(--wine);opacity:.5")}
+      ${deco("sparkle", "deco", "right:24%;top:30px;width:14px;height:14px;color:var(--wine);opacity:.45")}${deco("flower", "deco fl", "right:16%;top:18px;width:34px;height:34px;transform:rotate(20deg)")}
+      ${deco("sparkle", "deco", "left:30%;bottom:26px;width:10px;height:10px;color:var(--sage-d);opacity:.6")}${deco("sparkle", "deco", "right:33%;bottom:34px;width:11px;height:11px;color:var(--sage-d);opacity:.6")}
+      <div class="in">
+        <div class="sticky">${deco("rose", "", "")}<span>${esc(S.sticky)}</span></div>
+        <div class="mt"><h1>${esc(S.title)}</h1>${deco("bow", "bow", "")}<p>${esc(S.tagline)}</p></div>
+        ${bundleSvg()}
+      </div></header>`;
+  const curNav = r.about ? "about" : r.guest ? "guestbook" : r.post ? "" : filt;
+  const band = `<div class="band" id="band"><div class="in"><nav aria-label="Sections">
+      <button type="button" data-nav="all" aria-current="${curNav === "all"}">home</button>
+      ${CATS.map(c => `<button type="button" data-nav="${c.id}" aria-current="${curNav === c.id}">${esc(c.nav)}</button>`).join("")}
+      <button type="button" data-nav="about" aria-current="${curNav === "about"}">about</button>
+      <button type="button" data-nav="guestbook" aria-current="${curNav === "guestbook"}">guestbook</button></nav></div></div>`;
+  const main = r.post ? postView(r.post) : r.about ? aboutView() : r.guest ? guestView() : listView();
+  const foot = `<footer class="band"><div class="in"><span>© ${new Date().getFullYear()} ${esc(S.title.toLowerCase())} · made with <button class="fheart" id="fheart" type="button" tabindex="-1" aria-hidden="true">♡</button> and coffee</span>
+      <span class="flinks">${portLinks().map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}<a href="#guestbook">guestbook</a>${owner ? `<span>· write mode</span>` : ""}</span></div></footer>`;
+  app.innerHTML = strip + mast + band + `<div class="in layout"><main class="pg">${main}</main>${sidebar()}</div>` + foot;
+  wire();
+  paintOwnerBar();
+}
+
+function bundleSvg(){
+  return `<svg class="bundle" viewBox="0 0 230 170" aria-hidden="true">
+    <defs><pattern id="air" width="14" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="6" fill="#d77b86"/><rect x="7" width="7" height="6" fill="#8aa3c4"/></pattern></defs>
+    <g transform="rotate(-6 115 90)"><rect x="22" y="40" width="186" height="112" rx="3" fill="#efe1cc" stroke="#cdb796"/></g>
+    <g transform="rotate(3 115 90)"><rect x="18" y="30" width="190" height="114" rx="3" fill="url(#air)"/><rect x="24" y="36" width="178" height="102" fill="#f7ecdc"/>
+      <path d="M24 36l89 56 89-56" fill="none" stroke="#d9c4a5" stroke-width="1.2"/>
+      <rect x="160" y="44" width="32" height="38" fill="#f0c4c6" stroke="#d58f98" stroke-dasharray="2 2"/>
+      <circle cx="176" cy="63" r="9" fill="none" stroke="#c46d7b" stroke-width="1.3"/><path d="M171 63c2-5 8-5 10 0-2 4-8 4-10 0Z" fill="#c46d7b"/>
+      <circle cx="150" cy="70" r="14" fill="none" stroke="#b9a68a" stroke-width="1" opacity=".8"/><path d="M134 66c10 3 22 3 32 0M134 72c10 3 22 3 32 0" stroke="#b9a68a" fill="none" opacity=".8"/>
+      <text x="40" y="118" font-family="Sacramento,cursive" font-size="20" fill="#7a6a58">for you, always</text>
+      <path d="M113 30v114M18 98h190" stroke="#b48b5e" stroke-width="2.4"/>
+      <path d="M113 98c-14-14-26-12-24-4s16 6 24 4c8 2 22 4 24-4s-10-10-24 4Z" fill="none" stroke="#b48b5e" stroke-width="2.2"/>
+      <path d="M113 98l-10 22M113 98l12 20" stroke="#b48b5e" stroke-width="2.2" stroke-linecap="round"/></g>
+    <use href="#sprig" x="186" y="0" width="40" height="96" transform="rotate(14 206 48)"/>
+  </svg>`;
+}
+
+function sidebar(){
+  const S = DATA.site;
+  const photo = imgSrc(S.photo);
+  const curr = (S.currently || []).filter(c => c && c.k && c.v);
+  const pl = S.playlist || {}, plUrl = okUrl(pl.u);
+  return `<aside aria-label="About Joy">
+    ${(S.about || photo || owner) ? `<section class="sb paper" id="about-card"><h4 class="tabh">about me ♡</h4>
+      ${deco("sparkle", "deco", "left:18px;top:30px;width:12px;height:12px;color:var(--sage-d);opacity:.7")}${deco("sparkle", "deco", "right:20px;top:60px;width:10px;height:10px;color:var(--wine);opacity:.5")}
+      ${photo ? `<div class="me"><img src="${esc(photo)}" alt="Joy Andrei Sebuano"></div>` : ""}
+      <p>${esc(S.about) || (owner ? `<span class="owner-hint">add a few lines about yourself in blog settings</span>` : "")}</p>${deco("bow", "bow", "")}
+      <button class="pill more-me" type="button" data-nav="about">get to know me ${ic("arr")}</button></section>` : ""}
+    ${portLinks().length ? `<section class="sb paper ports"><h4 class="tabh">my portfolios</h4>
+      ${portLinks().map((l, i) => `<a class="ticket t${i % 2}" href="${esc(l.u)}" target="_blank" rel="noopener"><span><b>${esc(l.t)}</b>${l.s ? `<small>${esc(l.s)}</small>` : ""}</span>${ic("arr")}</a>`).join("")}</section>` : ""}
+    ${(S.facts || []).length ? `<section class="sb paper jarbox"><h4 class="tabh pink">fact jar</h4>
+      <button class="jarbtn" type="button" id="shake" aria-label="Shake the jar for a fun fact about Joy">${jarSvg}</button>
+      <p class="fact" id="fact" aria-live="polite">tap the jar for a little fact about me ♡</p>
+      <span class="fcount" id="fcount">${S.facts.length} little facts inside</span></section>` : ""}
+    ${curr.length || owner ? `<section class="sb paper"><h4 class="tabh pink">currently</h4>
+      ${curr.length ? `<ul class="curr">${curr.map(c => `<li><span><b>${esc(c.k)}:</b> ${esc(c.v)}</span></li>`).join("")}</ul>` : `<p class="owner-hint">share what you're reading, listening to or loving in blog settings</p>`}</section>` : ""}
+    ${(pl.t && plUrl) || owner ? `<section class="sb paper"><h4 class="tabh">playlist ♡</h4>
+      ${pl.t && plUrl ? `<a class="play" href="${esc(plUrl)}" target="_blank" rel="noopener"><span class="vinyl" aria-hidden="true"></span><span><b>${esc(pl.t)}</b><small>listen along →</small></span></a>` : `<p class="owner-hint">add a playlist link (spotify, youtube) in blog settings</p>`}</section>` : ""}
+    <section class="sb paper gbcard"><h4 class="tabh pink">guestbook</h4>
+      <p>got a story, a hello, or a little entry of your own? send it my way ♡</p>
+      <a class="pill" href="#guestbook">leave me a note ${ic("arr")}</a></section>
+    ${S.note ? `<div class="memo"><span><i>remember:</i>${esc(S.note)}</span>${deco("rose", "", "")}</div>` : ""}
+  </aside>`;
+}
+
+function listView(){
+  if(!loaded) return `<div class="paper empty"><b>opening the journal…</b></div>`;
+  if(loadErr) return `<div class="paper empty"><b>hmm.</b><span>${esc(loadErr)}</span></div>`;
+  const all = visible(), ql = q.trim().toLowerCase();
+  const list = all.filter(p => (filt === "all" || p.cat === filt) && (!ql || (p.title + " " + textOf(p.body)).toLowerCase().includes(ql)));
+  const head = ql ? `<div class="results">results for <b>“${esc(q)}”</b> · ${list.length} ${list.length === 1 ? "entry" : "entries"} <button class="pill" type="button" id="clearq" style="margin:0">clear</button></div>` : "";
+  if(!list.length) return head + `<div class="paper empty"><b>${all.length ? "nothing here yet" : "the first page is still blank"}</b><span>${all.length ? (ql ? "try another word." : "no entries of this kind yet.") : owner ? "tap “new entry” to write your first one." : "new entries are on their way."}</span></div>`;
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE)); page = Math.min(page, pages);
+  const items = list.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  return `<div class="letters">${head}${items.map(card).join("")}${pages > 1 ? pager(pages) : ""}</div>`;
+}
+function pager(n){
+  const nums = []; for(let i = 1; i <= n; i++){ if(i === 1 || i === n || Math.abs(i - page) <= 1) nums.push(i); else if(nums[nums.length - 1] !== "…") nums.push("…"); }
+  return `<nav class="pager" aria-label="Pages">${page > 1 ? `<button type="button" class="nx" data-page="${page - 1}">← prev</button>` : ""}
+    ${nums.map(x => x === "…" ? `<span>…</span>` : `<button type="button" data-page="${x}" aria-current="${x === page}">${x}</button>`).join("")}
+    ${page < n ? `<button type="button" class="nx" data-page="${page + 1}">next →</button>` : ""}</nav>`;
+}
+const stampBox = d => `<div class="stampbox"><div><svg aria-hidden="true"><use href="#flower"></use></svg><b>${dt(d).getDate()}</b><span>${esc(dt(d).toLocaleDateString("en-US", {month: "short", year: "numeric"}).toLowerCase())}</span></div></div>`;
+const card = p => `<article class="lt paper">${deco("clipper", "clip", "")}
+    <button class="pic" type="button" tabindex="-1" aria-hidden="true" data-open="${esc(p.slug)}">${p.cover ? `<img src="${esc(imgSrc(p.cover))}" alt="" loading="lazy">` : stampBox(p.date)}</button>
+    <div class="tx"><span class="date">${esc(niceDate(p.date))} <span class="tag">· ${esc(catLabel(p.cat))} · ${minutes(p)} min</span>${p.status === "draft" ? `<span class="draft-tag">draft</span>` : ""}</span>
+      <h3><button type="button" data-open="${esc(p.slug)}">${esc(p.title)}</button>${ic("heart")}</h3>
+      <p>${esc(excerpt(p))}</p>
+      <button class="pill" type="button" data-open="${esc(p.slug)}" aria-label="Read ${esc(p.title)}">read more ${ic("arr")}</button></div>
+    ${deco("sprig", "sprig", "")}</article>`;
+
+function aboutView(){
+  const S = DATA.site, photo = imgSrc(S.photo), home = okUrl(S.home);
+  const favs = (S.favs || []).filter(f => f && f.t), wins = (S.wins || []).filter(w => w && w.t), story = (S.story || []).filter(x => x && x.t), quotes = (S.quotes || []).filter(x => x && x.q);
+  return `<section class="aboutx paper">${deco("clipper", "clip", "")}
+    <div class="ab-hero">
+      ${photo ? `<button class="polaroid" type="button" id="pola" aria-label="A photo of Joy. Tap to say hi">
+        <span class="tape" aria-hidden="true"></span><img src="${esc(photo)}" alt="Joy Andrei Sebuano"><span class="cap">that's me! ♡</span></button>` : ""}
+      <div class="ab-intro"><span class="hey">hi, i'm</span><h1>joy andrei</h1>
+        <p>${esc(S.about) || "this is my little journal."}</p>
+        ${(S.tags || []).length ? `<div class="tags">${S.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        <div class="owner-row">${portLinks().map((l, i) => `<a class="btn sm${i ? "" : " pri"}" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ${ic("arr")}</a>`).join("")}<a class="btn sm" href="#guestbook">${ic("mail")} guestbook</a></div></div>
+    </div>
+    ${favs.length ? `<h2 class="ab-h"><span>my favorites</span><small>tap a card to flip it</small></h2>
+      <div class="favs">${favs.map((f, i) => `<button class="flip" type="button" aria-pressed="false" style="--r:${[-2, 1.5, -1, 2][i % 4]}deg"><span class="fc front">${FAV_ICONS[f.k] || FAV_ICONS.reads}<b>${esc(f.t)}</b><small>tap me</small></span><span class="fc back">${esc(f.b)}</span></button>`).join("")}</div>` : ""}
+    <div class="ab-two">
+      ${wins.length ? `<div><h2 class="ab-h"><span>little wins</span><small>tap a sticker</small></h2>
+        <div class="stickers">${wins.map((w, i) => `<button class="stk" type="button" data-w="${i}" style="--r:${(i * 37 % 13) - 6}deg;--c:${["#f4c3c6", "#dfe6cf", "#f7ecd8", "#e9e1f3"][i % 4]}">${esc(w.t)}</button>`).join("")}</div>
+        <p class="stk-note" id="stk-note" aria-live="polite">each sticker is a little moment i'm proud of.</p></div>` : ""}
+      ${story.length ? `<div><h2 class="ab-h"><span>my story so far</span></h2>
+        <ol class="story">${story.map(x => `<li><b>${esc(x.y)}</b><span>${esc(x.t)}</span></li>`).join("")}</ol></div>` : ""}
+    </div>
+    ${quotes.length ? `<h2 class="ab-h"><span>kind words i keep</span></h2><div class="kw">${quotes.map((x, i) => `<figure style="--r:${i % 2 ? 1.2 : -1.2}deg"><blockquote>“${esc(x.q.replace(/^["“]|["”]$/g, ""))}”</blockquote><figcaption>${esc(x.n)}</figcaption></figure>`).join("")}</div>` : ""}
+    <p class="sign">love, joy</p>
+  </section>`;
+}
+
+let taps = [];
+const portLinks = () => (DATA.site.links || []).map(l => ({t: l && l.t, s: l && l.s, u: okUrl(l && l.u)})).filter(l => l.t && l.u);
+const gbMail = () => { const e = String(DATA.site.email || "").trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : ""; };
+const STAMPS = [
+  {id: "heart", label: "heart", svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32S8 24 8 15.5a6.5 6.5 0 0 1 12-3.5 6.5 6.5 0 0 1 12 3.5C32 24 20 32 20 32Z" fill="#e88f9c"/></svg>`},
+  {id: "flower", label: "flower", svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#f4b6bd"><circle cx="20" cy="11" r="6"/><circle cx="28.5" cy="17" r="6"/><circle cx="25.5" cy="27" r="6"/><circle cx="14.5" cy="27" r="6"/><circle cx="11.5" cy="17" r="6"/></g><circle cx="20" cy="20" r="5" fill="#f3c66b"/></svg>`},
+  {id: "coffee", label: "coffee", svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M28 18c6-1 6 9-1 9" fill="none" stroke="#c99368" stroke-width="3"/><path d="M8 15h21c0 9-2 16-6 17h-9c-4-1-6-8-6-17Z" fill="#e3c08e"/><ellipse cx="18.5" cy="15" rx="10.5" ry="2.6" fill="#8b5a44"/><path d="M15 10c-2-2 2-3 0-6M21 10c-2-2 2-3 0-6" stroke="#c9a3a0" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`}
+];
+function guestView(){
+  const mail = gbMail();
+  return `<section class="gb paper">${deco("clipper", "clip", "")}
+    <div class="gb-head"><h1>guestbook</h1><p>leave me a little note, share a story of your own, or just say hi. it goes straight to my inbox, and i read every one with my coffee ♡</p></div>
+    <form class="letter" id="gbf" novalidate>
+      <span class="dear">dear joy,</span>
+      <label class="sr" for="gbm">Your message</label>
+      <textarea id="gbm" rows="7" maxlength="4000" placeholder="write your message or your own little entry here…"></textarea>
+      <div class="two"><div class="fld"><label for="gbn">from</label><input id="gbn" maxlength="80" placeholder="your name" autocomplete="name"></div>
+      <div class="fld"><label for="gbe">your email, so i can write back</label><input id="gbe" type="email" maxlength="120" placeholder="optional" autocomplete="email"></div></div>
+      <fieldset class="stamps"><legend>pick a stamp for your letter</legend>
+        ${STAMPS.map((x, i) => `<label class="stamp"><input type="radio" name="stamp" value="${x.id}"${i ? "" : " checked"}><span>${x.svg}</span><small>${x.label}</small></label>`).join("")}</fieldset>
+      <input class="hp" id="gbhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn pri" type="submit" id="gbs">seal &amp; send ${ic("heart")}</button>
+      <p class="msg" id="gbmsg" role="alert"></p>
+    </form>
+    <div class="gb-sent" id="gbsent" hidden></div>
+    ${mail ? `<p class="gb-alt">prefer your own email app? write to <a href="mailto:${esc(mail)}">${esc(mail)}</a></p>` : ""}
+  </section>`;
+}
+function wireGuest(){
+  const f = $("#gbf"); if(!f) return;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("#gbmsg"), btn = $("#gbs");
+    const m = $("#gbm").value.trim(), n = $("#gbn").value.trim(), em = $("#gbe").value.trim(), stamp = (f.querySelector("input[name=stamp]:checked") || {}).value || "heart";
+    if($("#gbhp").value) return;
+    if(!m || !n){ msg.className = "msg err"; msg.textContent = !m ? "write a few words first ♡" : "add your name so i know who it's from."; (!m ? $("#gbm") : $("#gbn")).focus(); return; }
+    if(em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ msg.className = "msg err"; msg.textContent = "that email doesn't look quite right."; $("#gbe").focus(); return; }
+    const mail = gbMail(), key = String(DATA.site.formKey || "").trim();
+    const mailto = mail ? `mailto:${mail}?subject=${encodeURIComponent("Guestbook note from " + n)}&body=${encodeURIComponent(m + "\n\n— " + n + (em ? " (" + em + ")" : ""))}` : "";
+    btn.disabled = true; btn.setAttribute("aria-busy", "true"); msg.className = "msg"; msg.textContent = "sealing your letter…";
+    try {
+      if(!key) throw new Error("nokey");
+      const r = await fetch("https://api.web3forms.com/submit", {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify({access_key: key, subject: `New guestbook note from ${n}`, from_name: `${n} (Written by Joy guestbook)`, name: n, email: em || undefined, replyto: em || undefined, message: m, stamp, page: location.href})});
+      const j = await r.json().catch(() => ({}));
+      if(!r.ok || j.success === false) throw new Error(j.message || r.status);
+      sentLetter(stamp, n);
+    } catch(err){
+      btn.disabled = false; btn.removeAttribute("aria-busy");
+      msg.className = "msg err";
+      msg.innerHTML = mailto ? `the letter couldn't be sent from here. <a href="${esc(mailto)}">send it with your email app instead</a> — your message is already filled in.` : "the letter couldn't be sent right now. please try again in a bit.";
+    }
+  });
+}
+function sentLetter(stamp, name){
+  const f = $("#gbf"), box = $("#gbsent"), st = STAMPS.find(x => x.id === stamp) || STAMPS[0];
+  f.classList.add("folding");
+  setTimeout(() => {
+    f.hidden = true; box.hidden = false;
+    box.innerHTML = `<div class="env-wrap"><svg class="env" viewBox="0 0 200 130" aria-hidden="true"><rect x="4" y="10" width="192" height="116" rx="6" fill="#f7ecdc" stroke="#e1c9a8"/><path d="M4 16l96 62 96-62" fill="none" stroke="#e1c9a8" stroke-width="1.6"/><path d="M4 126l70-52M196 126l-70-52" stroke="#eadac2" stroke-width="1.4"/><circle cx="100" cy="76" r="11" fill="#c26b79"/><path d="M100 82s-5-3-5-6.5a2.8 2.8 0 0 1 5-1.6 2.8 2.8 0 0 1 5 1.6c0 3.5-5 6.5-5 6.5Z" fill="#fbe3e3"/></svg><span class="estamp">${st.svg}</span></div>
+      <h2>your letter is on its way ♡</h2><p>thank you, ${esc(name)}! i'll read it with my coffee.</p>
+      <button class="btn sm" type="button" id="gbagain">write another</button>`;
+    burst(box.querySelector(".env-wrap"), 10);
+    $("#gbagain").onclick = () => { render(); };
+  }, reduceMotion ? 0 : 520);
+}
+
+/* ---------- edit inside the Claude artifact (owner only) ---------- */
+let ART = null, ASSETS = null, artMode = false;
+const FONT_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">';
+async function initArtifact(){
+  for(let i = 0; i < 30 && !(window.claude && window.claude.use); i++) await new Promise(r => setTimeout(r, 100));
+  if(!(window.claude && window.claude.use)) return;
+  try {
+    const [art, user] = await Promise.all([window.claude.use("artifact"), window.claude.use("user")]);
+    if(!art || !user) return;
+    const can = (await user.isOwner()) || (await user.canEdit());
+    if(!can) return;
+    ART = art;
+    window.claude.use("assets").then(a => { ASSETS = a; });
+    paintPen();
+    let again = false; try { again = sessionStorage.getItem("blog-art-edit") === "1"; } catch(_){}
+    if(again) enterArtEdit(true);
+    try { const t = sessionStorage.getItem("blog-art-toast"); if(t){ sessionStorage.removeItem("blog-art-toast"); setTimeout(() => toast(t), 600); } } catch(_){}
+  } catch(e){ /* viewer can't edit: stay read-only */ }
+}
+function paintPen(){
+  let b = $("#penfab");
+  if(!ART || owner){ if(b) b.remove(); return; }
+  if(!b){ b = document.createElement("button"); b.type = "button"; b.id = "penfab"; b.className = "penfab"; b.setAttribute("aria-label", "Edit my blog (only you can see this)"); b.innerHTML = `${ic("pen")}<span>edit blog</span>`; b.onclick = () => enterArtEdit(); document.body.appendChild(b); }
+}
+function enterArtEdit(quiet){
+  if(!ART) return;
+  artMode = true; owner = true; document.body.classList.add("owner");
+  try { sessionStorage.setItem("blog-art-edit", "1"); } catch(_){}
+  render(); paintPen(); if(!quiet) toast("edit mode is on ♡");
+}
+function exitArtEdit(){
+  artMode = false; owner = false; document.body.classList.remove("owner");
+  try { sessionStorage.removeItem("blog-art-edit"); } catch(_){}
+  render(); paintPen(); toast("edit mode is off");
+}
+function buildDoc(data){
+  const reset = (document.head.querySelector("style") || {}).textContent || "";
+  const json = JSON.stringify(data).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  const body = [
+    `<title>${esc(data.site.title || "Written by Joy")}</title>`,
+    '<meta name="claude:viewport-fit-sides" content="cover">',
+    '<meta name="description" content="Daily entries, how-tos, thoughts and diary pages by Joy Andrei Sebuano.">',
+    FONT_LINK, $("#page-css").outerHTML, $("#defs").outerHTML,
+    '<div id="app"></div>', '<div class="toast" id="toast" role="status"></div>',
+    `<script type="application/json" id="seed">${json}<\/script>`, $("#main-js").outerHTML
+  ].join("\n");
+  return `<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>${reset}</style></head><body>${body}</body></html>`;
+}
+function dataUrlBlob(u){ const [h, b] = u.split(","); const bin = atob(b), a = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], {type: (h.match(/data:([^;]+)/) || [])[1] || "image/jpeg"}); }
+
+function postView(slug){
+  if(!loaded) return `<div class="paper empty"><b>opening the entry…</b></div>`;
+  const all = visible(), i = all.findIndex(p => p.slug === slug), p = all[i];
+  if(!p) return `<div class="paper read"><button class="back" type="button" data-nav="all">${ic("left")} all entries</button><div class="empty"><b>this entry isn't here</b><span>it may have been moved or removed.</span></div></div>`;
+  document.title = `${p.title} · ${DATA.site.title}`;
+  const newer = all[i - 1], older = all[i + 1];
+  return `<article class="paper read">${deco("clipper", "clip", "")}
+    <button class="back" type="button" data-nav="${CATS.some(c => c.id === filt) ? filt : "all"}">${ic("left")} all entries</button>
+    <div class="meta"><span>${esc(longDate(p.date))}</span><span class="dot"></span><span>${esc(catLabel(p.cat))}</span><span class="dot"></span><span>${minutes(p)} min read</span>${p.mood ? `<span class="dot"></span><span>feeling ${esc(p.mood)}</span>` : ""}${p.status === "draft" ? `<span class="draft-tag">draft · only you can see this</span>` : ""}</div>
+    <h1>${esc(p.title)}</h1>
+    ${owner ? `<div class="owner-row"><button class="btn sm" type="button" data-edit="${esc(p.id)}">${ic("pen")} edit</button><button class="btn sm danger" type="button" data-del="${esc(p.id)}">delete</button></div>` : ""}
+    ${p.cover ? `<figure class="cover" style="margin-inline:0"><img src="${esc(imgSrc(p.cover))}" alt=""></figure>` : ""}
+    <div class="prose">${sanitize(p.body)}</div>
+    <div class="loverow"><button class="lovebtn" type="button" data-love="${esc(p.id)}" aria-pressed="${loved().includes(p.id)}">${ic("heart")}<span>${loved().includes(p.id) ? "you left a heart on this page" : "leave a little heart"}</span></button></div>
+    <p class="sign">love, joy</p>
+    <nav class="nav2" aria-label="More entries">${older ? `<button type="button" data-open="${esc(older.slug)}"><small>← older</small><b>${esc(older.title)}</b></button>` : "<span></span>"}${newer ? `<button type="button" class="nx" data-open="${esc(newer.slug)}"><small>newer →</small><b>${esc(newer.title)}</b></button>` : "<span></span>"}</nav>
+  </article>`;
+}
+
+function wire(){
+  if(!route().post) document.title = DATA.site.title;
+  $("#theme").addEventListener("click", toggleTheme);
+  const fh = $("#fheart"); if(fh) fh.addEventListener("click", () => { const t = Date.now(); taps = taps.filter(x => t - x < 1500); taps.push(t); if(taps.length >= 3){ taps = []; if(ART) enterArtEdit(); else if(!owner) openLogin(); } });
+  $("#sbtn").addEventListener("click", () => { searchOpen = !$("#sfield").classList.contains("open") || !!q; $("#sfield").classList.toggle("open", searchOpen || !!q); if(searchOpen) $("#q").focus(); });
+  $("#q").addEventListener("input", e => {
+    q = e.target.value; page = 1; searchOpen = true;
+    if(route().post || route().about) clearHash();
+    const pos = e.target.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos);
+  });
+  const cq = $("#clearq"); if(cq) cq.addEventListener("click", () => { q = ""; searchOpen = false; render(); });
+  $$("[data-nav]").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.nav;
+    if(v === "about" || v === "guestbook"){ location.hash = v; return; }
+    filt = v; page = 1; q = ""; if(location.hash) clearHash(); render(); jumpToContent();
+  }));
+  $$("[data-page]").forEach(b => b.addEventListener("click", () => { page = +b.dataset.page; render(); jumpToContent(); }));
+  $$("[data-open]").forEach(b => b.addEventListener("click", () => { location.hash = "p-" + b.dataset.open; }));
+  $$("[data-edit]").forEach(b => b.addEventListener("click", () => openEditor(DATA.posts.find(p => p.id === b.dataset.edit))));
+  $$("[data-del]").forEach(b => b.addEventListener("click", () => confirmDelete(b.dataset.del)));
+  wireFun();
+  wireGuest();
+}
+
+/* ---------- little interactive bits ---------- */
+const loved = () => { try { return JSON.parse(ls.get("blog-loved") || "[]"); } catch(e){ return []; } };
+function burst(el, n = 9){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  for(let i = 0; i < n; i++){
+    const h = document.createElement("span"); h.className = "hburst"; h.textContent = "♡";
+    const a = (Math.PI * 2 * i) / n + Math.random() * .5, d = 40 + Math.random() * 40;
+    h.style.left = (r.left + r.width / 2) + "px"; h.style.top = (r.top + r.height / 2) + "px";
+    h.style.setProperty("--dx", Math.cos(a) * d + "px"); h.style.setProperty("--dy", Math.sin(a) * d - 20 + "px");
+    h.style.color = ["#e88f9c", "#c26b79", "#a7b088", "#e7a2a9"][i % 4];
+    document.body.appendChild(h); setTimeout(() => h.remove(), 900);
+  }
+}
+let factI = -1;
+function wireFun(){
+  const S = DATA.site;
+  const jar = $("#shake");
+  if(jar) jar.onclick = () => {
+    const f = S.facts || []; if(!f.length) return;
+    let n; do { n = Math.floor(Math.random() * f.length); } while(f.length > 1 && n === factI);
+    factI = n;
+    jar.classList.remove("shaking"); void jar.offsetWidth; jar.classList.add("shaking");
+    const p = $("#fact"); p.classList.remove("pop"); void p.offsetWidth;
+    setTimeout(() => { p.textContent = f[n]; p.classList.add("pop"); $("#fcount").textContent = `fact ${n + 1} of ${f.length} · tap again`; }, 380);
+  };
+  const pola = $("#pola");
+  if(pola) pola.onclick = () => { pola.classList.remove("hi"); void pola.offsetWidth; pola.classList.add("hi"); burst(pola, 7); };
+  $$(".flip").forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"));
+  $$(".stk").forEach(b => b.onclick = () => {
+    const w = (S.wins || [])[+b.dataset.w]; if(!w) return;
+    $$(".stk").forEach(x => x.classList.toggle("on", x === b));
+    const n = $("#stk-note"); n.classList.remove("pop"); void n.offsetWidth;
+    n.innerHTML = `<b>${esc(w.t)}</b> · ${esc(w.s)}${w.y ? ` · ${esc(w.y)}` : ""}`; n.classList.add("pop");
+  });
+  $$("[data-love]").forEach(b => b.onclick = () => {
+    const id = b.dataset.love, l = loved(), on = !l.includes(id);
+    ls.set("blog-loved", JSON.stringify(on ? [...l, id] : l.filter(x => x !== id)));
+    b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "you left a heart on this page" : "leave a little heart";
+    if(on){ burst(b, 12); toast("thank you for the heart ♡"); }
+  });
+}
+
+/* ================= WRITE MODE ================= */
+let owner = false;
+let GH = null; // {owner, repo, branch, token}
+const savedGH = (() => { try { return JSON.parse(ls.get("blog-gh") || sessionStorage.getItem("blog-gh") || "null"); } catch(e){ return null; } })();
+
+function modal(inner, label, wide){
+  closeModal();
+  const m = document.createElement("div"); m.className = "modal"; m.id = "modal";
+  m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", label);
+  m.innerHTML = `<div class="mcard"${wide ? ' style="width:min(560px,100%)"' : ""}><button class="iconbtn mx" type="button" aria-label="Close">${ic("x")}</button>${inner}</div>`;
+  m.addEventListener("click", e => { if(e.target === m) closeModal(); });
+  document.body.appendChild(m);
+  $(".mx", m).addEventListener("click", closeModal);
+  document.addEventListener("keydown", escClose);
+  return m;
+}
+function escClose(e){ if(e.key === "Escape") closeModal(); }
+function closeModal(){ const m = $("#modal"); if(m) m.remove(); document.removeEventListener("keydown", escClose); }
+
+const onClaude = /(^|\.)claude\.ai$|claudeusercontent|anthropic/i.test(location.hostname);
+function openLogin(){
+  const g = savedGH || DEFAULT_REPO;
+  const m = modal(`<h3>write mode</h3><p class="sub">Only you can post. Your GitHub key unlocks saving, and it stays in this browser only.</p>
+    ${onClaude ? `<p class="msg err" style="margin:0 0 12px">Saving works on your GitHub site, not inside this Claude preview.</p>` : ""}
+    <form id="lf" novalidate>
+      <div class="two"><div class="fld"><label for="gu">GitHub username</label><input id="gu" value="${esc(g.owner)}" autocomplete="username"></div>
+      <div class="fld"><label for="gr">Repository name</label><input id="gr" value="${esc(g.repo)}"></div></div>
+      <div class="fld"><label for="gt">GitHub key (personal access token)</label><input id="gt" type="password" autocomplete="current-password" placeholder="github_pat_…">
+        <span class="hint">Make one on GitHub: Settings → Developer settings → Fine-grained tokens. Give it access to this repository only, with Contents set to “Read and write”.</span></div>
+      <label class="chk"><input type="checkbox" id="gremember" ${savedGH && ls.get("blog-gh") ? "checked" : ""}> Remember me on this device</label>
+      <button class="btn pri" type="submit" style="width:100%;justify-content:center">${ic("pen")} Unlock write mode</button>
+      <div class="msg" id="lmsg" role="alert"></div>
+    </form>`, "Write mode");
+  if(savedGH && savedGH.token) $("#gt", m).value = savedGH.token;
+  $("#gt", m).focus();
+  $("#lf", m).addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("#lmsg", m), btn = $("button[type=submit]", m);
+    const cfg = {owner: $("#gu", m).value.trim(), repo: $("#gr", m).value.trim(), branch: g.branch || "main", token: $("#gt", m).value.trim()};
+    if(!cfg.owner || !cfg.repo || !cfg.token){ msg.className = "msg err"; msg.textContent = "Fill in your username, repository and key."; return; }
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "Checking your key…";
+    try {
+      const r = await gh(cfg, "");
+      if(!r.permissions || !r.permissions.push) throw new Error("This key can read the repository but can't save to it. Set Contents to “Read and write”.");
+      cfg.branch = r.default_branch || cfg.branch;
+      GH = cfg; owner = true;
+      const s = JSON.stringify(cfg);
+      if($("#gremember", m).checked){ ls.set("blog-gh", s); try { sessionStorage.removeItem("blog-gh"); } catch(_){} } else { ls.del("blog-gh"); try { sessionStorage.setItem("blog-gh", s); } catch(_){} }
+      document.body.classList.add("owner"); closeModal(); await refreshFromRepo(); render(); toast("Write mode is on");
+    } catch(err){ btn.disabled = false; msg.className = "msg err"; msg.textContent = friendly(err); }
+  });
+}
+function friendly(err){
+  const s = String(err && err.message || err);
+  if(artMode) return s;
+  if(/Failed to fetch|NetworkError|Load failed/i.test(s)) return onClaude ? "Saving only works on your GitHub site. Open the blog there to write." : "Couldn't reach GitHub. Check your internet connection and try again.";
+  if(/401|Bad credentials/i.test(s)) return "GitHub didn't accept that key. Copy it again, or make a new one.";
+  if(/404/.test(s)) return "Couldn't find that repository. Check the username and repository name, and that the key has access to it.";
+  if(/403/.test(s)) return "This key isn't allowed to save here. Give it Contents “Read and write” access for this repository.";
+  return s;
+}
+
+/* ---------- GitHub API ---------- */
+async function gh(cfg, path, opts = {}){
+  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}${path}`, Object.assign({
+    headers: {"Authorization": "Bearer " + cfg.token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"}
+  }, opts));
+  if(r.status === 404 && opts.allow404) return null;
+  if(!r.ok){ let m = ""; try { m = (await r.json()).message || ""; } catch(_){} const e = new Error(`${r.status} ${m}`); e.status = r.status; throw e; }
+  return r.status === 204 ? {} : r.json();
+}
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ""))));
+async function readRepoPosts(){
+  const f = await gh(GH, `/contents/posts.json?ref=${encodeURIComponent(GH.branch)}&t=${Date.now()}`, {allow404: true});
+  if(!f) return {sha: null, data: {site: DATA.site, posts: []}};
+  let txt;
+  if(f.content) txt = b64d(f.content);
+  else { const blob = await gh(GH, `/git/blobs/${f.sha}`); txt = b64d(blob.content); }
+  const d = JSON.parse(txt || "{}");
+  return {sha: f.sha, data: {site: mergeSite(d.site), posts: Array.isArray(d.posts) ? d.posts : []}};
+}
+async function refreshFromRepo(){ if(artMode) return; try { const r = await readRepoPosts(); DATA = r.data; } catch(e){ /* keep what the site loaded */ } }
+async function writeRepo(change, message){
+  if(artMode){
+    const data = JSON.parse(JSON.stringify(DATA)); change(data);
+    try { sessionStorage.setItem("blog-art-edit", "1"); sessionStorage.setItem("blog-art-toast", "saved ♡"); } catch(_){}
+    try { await ART.publish(buildDoc(data)); DATA = data; return; }
+    catch(e){ const er = new Error(e && e.code === "conflict" ? "A newer version was saved first. The page is reloading." : "Couldn't save. Please try again."); er.code = e && e.code; throw er; }
+  }
+  for(let attempt = 0; attempt < 2; attempt++){
+    const {sha, data} = await readRepoPosts();
+    change(data);
+    const body = {message, content: b64e(JSON.stringify(data, null, 2) + "\n"), branch: GH.branch};
+    if(sha) body.sha = sha;
+    try { await gh(GH, "/contents/posts.json", {method: "PUT", body: JSON.stringify(body)}); DATA = data; return; }
+    catch(e){ if((e.status === 409 || e.status === 422) && attempt === 0) continue; throw e; }
+  }
+}
+async function uploadImage(file, max = 1600){
+  const dataUrl = await shrink(file, max);
+  if(artMode){
+    if(ASSETS){ const r = await ASSETS.upload(dataUrlBlob(dataUrl)); window._previews[r.url] = dataUrl; return {path: r.url, preview: dataUrl}; }
+    const small = await shrink(file, Math.min(max, 900)); return {path: small, preview: small};
+  }
+  const name = `images/${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, "")).slice(0, 30)}.jpg`;
+  await gh(GH, `/contents/${name}`, {method: "PUT", body: JSON.stringify({message: `Add image ${name}`, content: dataUrl.split(",")[1], branch: GH.branch})});
+  window._previews[name] = dataUrl;
+  return {path: name, preview: dataUrl};
+}
+function shrink(file, max){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)); const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", .84)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("That image couldn't be opened. Try a JPG or PNG.")); };
+    img.src = url;
+  });
+}
+function pickImg(cb){ const f = document.createElement("input"); f.type = "file"; f.accept = "image/*"; f.onchange = () => f.files[0] && cb(f.files[0]); f.click(); }
+
+/* ---------- owner bar ---------- */
+function paintOwnerBar(){
+  let b = $("#obar");
+  if(!owner){ if(b) b.remove(); return; }
+  if(!b){ b = document.createElement("div"); b.className = "obar"; b.id = "obar"; document.body.appendChild(b); }
+  b.innerHTML = `<span>${artMode ? "editing ♡ only you see this" : "write mode"}</span><button class="btn sm pri" type="button" id="o-new">${ic("plus")} New entry</button><button class="btn sm" type="button" id="o-set">${ic("cog")} Blog settings</button><button class="btn sm" type="button" id="o-out">${ic("out")} ${artMode ? "Done" : "Lock"}</button>`;
+  $("#o-new").onclick = () => openEditor(null);
+  $("#o-set").onclick = openSettings;
+  $("#o-out").onclick = () => { if(artMode){ exitArtEdit(); return; } owner = false; GH = null; ls.del("blog-gh"); try { sessionStorage.removeItem("blog-gh"); } catch(_){} document.body.classList.remove("owner"); render(); toast("Write mode is locked"); };
+}
+
+function openSettings(){
+  const s = DATA.site, cur = [...(s.currently || [])]; while(cur.length < 5) cur.push({k: "", v: ""});
+  let photo = s.photo || "";
+  const m = modal(`<h3>blog settings</h3><p class="sub">Everything here shows on your blog. Leave a box empty to hide it.</p>
+    <div class="fld"><label for="st">Blog name</label><input id="st" value="${esc(s.title)}"></div>
+    <div class="fld"><label for="sg">Line under the name</label><input id="sg" value="${esc(s.tagline)}"></div>
+    <div class="two"><div class="fld"><label for="stop">Top strip text</label><input id="stop" value="${esc(s.topline)}"></div>
+    <div class="fld"><label for="sst">Sticky note</label><input id="sst" value="${esc(s.sticky)}"></div></div>
+    <h4>About me</h4>
+    <div class="phrow" id="phrow"></div>
+    <div class="fld"><label for="sab">A few lines about you</label><textarea id="sab">${esc(s.about)}</textarea></div>
+    <div class="fld"><label for="sh">Link to your portfolio or hub</label><input id="sh" value="${esc(s.home || "")}" placeholder="https://…"><span class="hint">Used by the envelope icon and the about page.</span></div>
+    <h4>Currently</h4>
+    ${cur.slice(0, 6).map((c, i) => `<div class="crow"><input data-ck="${i}" value="${esc(c.k)}" placeholder="e.g. reading" aria-label="Label ${i + 1}"><input data-cv="${i}" value="${esc(c.v)}" placeholder="e.g. a book I love" aria-label="Value ${i + 1}"></div>`).join("")}
+    <h4>Playlist</h4>
+    <div class="two"><div class="fld"><label for="spt">Playlist name</label><input id="spt" value="${esc((s.playlist || {}).t || "")}"></div>
+    <div class="fld"><label for="spu">Playlist link</label><input id="spu" value="${esc((s.playlist || {}).u || "")}" placeholder="https://open.spotify.com/…"></div></div>
+    <div class="fld"><label for="sno">“Remember” note</label><input id="sno" value="${esc(s.note || "")}"></div>
+    <h4>My portfolios</h4>
+    ${[0, 1].map(i => { const l = (s.links || [])[i] || {}; return `<div class="crow"><input data-lt="${i}" value="${esc(l.t || "")}" placeholder="name, e.g. VA portfolio" aria-label="Portfolio ${i + 1} name"><input data-lu="${i}" value="${esc(l.u || "")}" placeholder="https://…" aria-label="Portfolio ${i + 1} link"></div>`; }).join("")}
+    <h4>Guestbook</h4>
+    <div class="two"><div class="fld"><label for="sem">Your email</label><input id="sem" type="email" value="${esc(s.email || "")}"></div>
+    <div class="fld"><label for="sfk">Web3Forms key</label><input id="sfk" value="${esc(s.formKey || "")}"></div></div>
+    <span class="hint" style="display:block;margin:-6px 0 12px">Guestbook notes are emailed to the address linked to your Web3Forms key. Your email is the backup link for visitors.</span>
+    <h4>Fact jar</h4>
+    <div class="fld"><label for="sfx">Fun facts about you, one per line</label><textarea id="sfx" rows="6">${esc((s.facts || []).join("\n"))}</textarea><span class="hint">Visitors shake the jar in the sidebar to read one at random.</span></div>
+    <button class="btn pri" type="button" id="ss">Save settings</button><div class="msg" id="smsg" role="alert"></div>`, "Blog settings", true);
+  const paintPh = () => { $("#phrow", m).innerHTML = `${photo ? `<img src="${esc(imgSrc(photo))}" alt="Your photo">` : ""}<button class="btn sm" type="button" id="phch">${ic("img")} ${photo ? "Change photo" : "Add a photo"}</button>${photo ? `<button class="btn sm" type="button" id="phrm">Remove</button>` : ""}`;
+    $("#phch", m).onclick = () => pickImg(async f => { const msg = $("#smsg", m); msg.className = "msg"; msg.textContent = "Uploading photo…"; try { const r = await uploadImage(f, 700); photo = r.path; paintPh(); msg.textContent = "Photo ready. Save settings to use it."; } catch(e){ msg.className = "msg err"; msg.textContent = friendly(e); } });
+    const rm = $("#phrm", m); if(rm) rm.onclick = () => { photo = ""; paintPh(); }; };
+  paintPh();
+  $("#ss", m).addEventListener("click", async () => {
+    const btn = $("#ss", m), msg = $("#smsg", m); btn.disabled = true; msg.className = "msg"; msg.textContent = "Saving…";
+    const v = id => $("#" + id, m).value.trim();
+    const site = {title: v("st") || "Written by Joy", tagline: v("sg"), topline: v("stop"), sticky: v("sst"), about: v("sab"), photo, home: v("sh"),
+      currently: $$("[data-ck]", m).map((el, i) => ({k: el.value.trim(), v: $(`[data-cv="${i}"]`, m).value.trim()})).filter(c => c.k || c.v),
+      playlist: {t: v("spt"), u: v("spu")}, note: v("sno"),
+      facts: $("#sfx", m).value.split("\n").map(x => x.trim()).filter(Boolean),
+      links: [0, 1].map(i => { const old = (s.links || [])[i] || {}; return {t: $(`[data-lt="${i}"]`, m).value.trim(), s: old.s || "", u: $(`[data-lu="${i}"]`, m).value.trim()}; }).filter(l => l.t && l.u),
+      email: v("sem"), formKey: v("sfk")};
+    try { await writeRepo(d => { d.site = Object.assign({}, d.site, site); }, "Update blog settings"); closeModal(); render(); toast("Saved. Your site updates in about a minute."); }
+    catch(e){ btn.disabled = false; msg.className = "msg err"; msg.textContent = friendly(e); }
+  });
+}
+
+function confirmDelete(id){
+  const p = DATA.posts.find(x => x.id === id); if(!p) return;
+  const m = modal(`<h3>delete this entry?</h3><p class="sub">“${esc(p.title)}” will be removed from your blog. This can't be undone here.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn danger" type="button" id="dy">Delete entry</button><button class="btn" type="button" id="dn">Keep it</button></div><div class="msg" id="dmsg" role="alert"></div>`, "Delete entry");
+  $("#dn", m).onclick = closeModal;
+  $("#dy", m).onclick = async () => {
+    const btn = $("#dy", m), msg = $("#dmsg", m); btn.disabled = true; msg.className = "msg"; msg.textContent = "Deleting…";
+    try { await writeRepo(d => { d.posts = d.posts.filter(x => x.id !== id); }, `Delete entry: ${p.title}`); closeModal(); clearHash(); render(); toast("Entry deleted"); }
+    catch(e){ btn.disabled = false; msg.className = "msg err"; msg.textContent = friendly(e); }
+  };
+}
+
+/* ---------- editor ---------- */
+function openEditor(post){
+  const isNew = !post;
+  const draftKey = "blog-draft-" + (post ? post.id : "new");
+  let p = post ? JSON.parse(JSON.stringify(post)) : {id: "e" + Date.now().toString(36), title: "", cat: "daily", date: today(), mood: "", cover: "", body: "", status: "published"};
+  try { const d = JSON.parse(ls.get(draftKey) || "null"); if(d && d.saved > (post && post.updated || 0)) { p = Object.assign(p, d.p); setTimeout(() => toast("Picked up your unsaved draft"), 300); } } catch(_){}
+  const previews = window._previews;
+  const ed = document.createElement("div"); ed.className = "ed"; ed.id = "ed"; ed.setAttribute("role", "dialog"); ed.setAttribute("aria-label", isNew ? "New entry" : "Edit entry");
+  ed.innerHTML = `<div class="ed-top"><div class="in">
+      <span class="st" id="ed-st">${isNew ? "new entry" : "editing"}</span>
+      <button class="btn sm" type="button" id="ed-close">Close</button>
+      <button class="btn sm" type="button" id="ed-draft">Save as draft</button>
+      <button class="btn sm pri" type="button" id="ed-pub">${p.status === "draft" || isNew ? "Publish" : "Update entry"}</button></div></div>
+    <div class="ed-body">
+      <textarea class="ed-title" id="ed-title" rows="1" placeholder="give your entry a title">${esc(p.title)}</textarea>
+      <div class="ed-meta">
+        <div class="fld"><label for="ed-cat">Entry type</label><select id="ed-cat">${CATS.map(c => `<option value="${c.id}"${p.cat === c.id ? " selected" : ""}>${esc(c.label)}</option>`).join("")}</select></div>
+        <div class="fld"><label for="ed-date">Date</label><input id="ed-date" type="date" value="${esc(p.date)}"></div>
+        <div class="fld"><label for="ed-mood">Mood (optional)</label><input id="ed-mood" value="${esc(p.mood || "")}" placeholder="e.g. grateful"></div>
+      </div>
+      <div class="cover-ed" id="ed-cover"></div>
+      <div class="tools" role="toolbar" aria-label="Formatting">
+        <button type="button" data-cmd="h2" title="Heading" aria-label="Heading"><b style="font-family:var(--display);font-size:1.15rem;font-weight:400">H</b></button>
+        <button type="button" data-cmd="h3" title="Small heading" aria-label="Small heading"><b style="font-family:var(--display);font-weight:400">h</b></button>
+        <button type="button" data-cmd="p" title="Normal text" aria-label="Normal text">¶</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+        <button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i style="font-family:var(--read)">I</i></button>
+        <button type="button" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="ul" title="Bullet list" aria-label="Bullet list">${ic("list")}</button>
+        <button type="button" data-cmd="ol" title="Numbered list" aria-label="Numbered list">${ic("olist")}</button>
+        <button type="button" data-cmd="quote" title="Quote" aria-label="Quote">${ic("quote")}</button>
+        <button type="button" data-cmd="hr" title="Divider" aria-label="Divider">✿</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="link" title="Link" aria-label="Add link">${ic("link")}</button>
+        <button type="button" data-cmd="img" title="Picture" aria-label="Add picture">${ic("img")}</button>
+        <button type="button" data-cmd="clear" title="Clear formatting" aria-label="Clear formatting">${ic("clear")}</button>
+      </div>
+      <div class="linkbox" id="ed-linkbox" hidden><input id="ed-url" placeholder="Paste a link, like https://…" aria-label="Link address"><button class="btn sm pri" type="button" id="ed-addlink">Add link</button><button class="btn sm" type="button" id="ed-nolink">Cancel</button></div>
+      <div class="editor prose" id="ed-text" contenteditable="true" data-ph="Start writing… your thoughts, your day, or a step-by-step how-to."></div>
+      <div class="msg" id="ed-msg" role="alert"></div>
+    </div>`;
+  document.body.appendChild(ed);
+  document.body.style.overflow = "hidden";
+  const T = $("#ed-text", ed), title = $("#ed-title", ed), st = $("#ed-st", ed), msg = $("#ed-msg", ed);
+  T.innerHTML = sanitize(p.body);
+  const fitTitle = () => { title.style.height = "auto"; title.style.height = title.scrollHeight + "px"; };
+  fitTitle(); title.focus();
+  let dirty = false;
+  const collect = () => {
+    let body = sanitize(T.innerHTML);
+    Object.entries(previews).forEach(([path, data]) => { body = body.split(data).join(path); });
+    return Object.assign(p, {title: title.value.trim(), cat: $("#ed-cat", ed).value, date: $("#ed-date", ed).value || today(), mood: $("#ed-mood", ed).value.trim(), body});
+  };
+  const autosave = () => { dirty = true; st.textContent = "unsaved changes"; clearTimeout(autosave.t); autosave.t = setTimeout(() => { ls.set(draftKey, JSON.stringify({saved: Date.now(), p: collect()})); st.textContent = "draft kept on this device"; }, 700); };
+  title.addEventListener("input", () => { fitTitle(); autosave(); });
+  title.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); T.focus(); } });
+  ["ed-cat","ed-date","ed-mood"].forEach(id => $("#" + id, ed).addEventListener("input", autosave));
+  T.addEventListener("input", autosave);
+  T.addEventListener("paste", e => {
+    e.preventDefault();
+    const html = e.clipboardData.getData("text/html"), txt = e.clipboardData.getData("text/plain");
+    const clean = html ? sanitize(html) : esc(txt).split(/\n{2,}/).map(par => `<p>${par.replace(/\n/g, "<br>")}</p>`).join("");
+    document.execCommand("insertHTML", false, clean);
+  });
+  try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch(_){}
+
+  const paintCover = () => {
+    const box = $("#ed-cover", ed);
+    box.innerHTML = p.cover ? `<img src="${esc(imgSrc(p.cover))}" alt="Card picture"><button class="btn sm" type="button" id="cv-ch">${ic("img")} Change picture</button><button class="btn sm" type="button" id="cv-rm">Remove picture</button>`
+      : `<button class="btn sm" type="button" id="cv-ch">${ic("img")} Add a card picture (optional)</button>`;
+    $("#cv-ch", box).onclick = () => pickImg(async f => { st.textContent = "uploading picture…"; try { const r = await uploadImage(f); p.cover = r.path; paintCover(); autosave(); } catch(e){ msg.className = "msg err"; msg.textContent = friendly(e); st.textContent = "couldn't upload"; } });
+    const rm = $("#cv-rm", box); if(rm) rm.onclick = () => { p.cover = ""; paintCover(); autosave(); };
+  };
+  paintCover();
+
+  let savedRange = null;
+  const keepSel = () => { const s = getSelection(); if(s.rangeCount && T.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange(); };
+  const restoreSel = () => { T.focus(); if(savedRange){ const s = getSelection(); s.removeAllRanges(); s.addRange(savedRange); } };
+  T.addEventListener("keyup", keepSel); T.addEventListener("mouseup", keepSel); T.addEventListener("blur", keepSel);
+  $(".tools", ed).addEventListener("mousedown", e => { if(e.target.closest("button")) e.preventDefault(); });
+  $(".tools", ed).addEventListener("click", e => {
+    const b = e.target.closest("[data-cmd]"); if(!b) return;
+    const c = b.dataset.cmd; restoreSel();
+    const block = tag => document.execCommand("formatBlock", false, tag);
+    if(c === "h2") block("H2"); else if(c === "h3") block("H3"); else if(c === "p") block("P"); else if(c === "quote") block("BLOCKQUOTE");
+    else if(c === "ul") document.execCommand("insertUnorderedList"); else if(c === "ol") document.execCommand("insertOrderedList");
+    else if(c === "hr") document.execCommand("insertHorizontalRule");
+    else if(c === "clear"){ document.execCommand("removeFormat"); block("P"); }
+    else if(c === "link"){ keepSel(); $("#ed-linkbox", ed).hidden = false; $("#ed-url", ed).value = ""; $("#ed-url", ed).focus(); return; }
+    else if(c === "img"){ keepSel(); pickImg(async f => { st.textContent = "uploading picture…"; try { const r = await uploadImage(f); restoreSel(); document.execCommand("insertHTML", false, `<p><img src="${r.preview}" alt=""></p>`); autosave(); st.textContent = "picture added"; } catch(err){ msg.className = "msg err"; msg.textContent = friendly(err); st.textContent = "couldn't upload"; } }); return; }
+    else document.execCommand(c);
+    autosave(); keepSel();
+  });
+  const addLink = () => { const raw = $("#ed-url", ed).value.trim(); const u = okUrl(/^[a-z]+:/i.test(raw) ? raw : "https://" + raw); $("#ed-linkbox", ed).hidden = true; if(!raw || !u){ toast("That link doesn't look right"); return; } restoreSel(); const s = getSelection(); if(s.isCollapsed) document.execCommand("insertHTML", false, `<a href="${esc(u)}">${esc(u)}</a>`); else document.execCommand("createLink", false, u); autosave(); };
+  $("#ed-addlink", ed).onclick = addLink;
+  $("#ed-url", ed).addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); addLink(); } if(e.key === "Escape") $("#ed-linkbox", ed).hidden = true; });
+  $("#ed-nolink", ed).onclick = () => { $("#ed-linkbox", ed).hidden = true; restoreSel(); };
+
+  const close = () => { ed.remove(); document.body.style.overflow = ""; render(); };
+  $("#ed-close", ed).onclick = () => {
+    if(!dirty) return close();
+    const m = modal(`<h3>close without saving?</h3><p class="sub">Your writing is kept on this device, so you can pick it up next time you open this entry.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="button" id="cy">Close</button><button class="btn" type="button" id="cn">Keep writing</button></div>`, "Close editor");
+    $("#cy", m).onclick = () => { closeModal(); close(); }; $("#cn", m).onclick = closeModal;
+  };
+  const save = async status => {
+    const data = collect();
+    if(!data.title){ msg.className = "msg err"; msg.textContent = "Add a title first."; title.focus(); return; }
+    if(!textOf(data.body) && !/<img/i.test(data.body)){ msg.className = "msg err"; msg.textContent = "Write something before saving."; T.focus(); return; }
+    data.status = status; data.updated = Date.now();
+    $$(".ed-top button", ed).forEach(b => b.disabled = true); msg.className = "msg"; msg.textContent = status === "draft" ? "Saving draft…" : "Publishing…";
+    try {
+      await writeRepo(d => {
+        const taken = new Set(d.posts.filter(x => x.id !== data.id).map(x => x.slug));
+        if(!data.slug || taken.has(data.slug)){ let s = slugify(data.title), n = 2; const base = s; while(taken.has(s)) s = `${base}-${n++}`; data.slug = s; }
+        const i = d.posts.findIndex(x => x.id === data.id);
+        if(i >= 0) d.posts[i] = data; else d.posts.push(data);
+      }, `${status === "draft" ? "Draft" : isNew ? "New entry" : "Update entry"}: ${data.title}`);
+      ls.del(draftKey); dirty = false;
+      ed.remove(); document.body.style.overflow = "";
+      location.hash = "p-" + data.slug; render();
+      toast(status === "draft" ? "Draft saved. Only you can see it." : "Published! Visitors will see it in about a minute.");
+    } catch(e){ $$(".ed-top button", ed).forEach(b => b.disabled = false); msg.className = "msg err"; msg.textContent = friendly(e); }
+  };
+  $("#ed-draft", ed).onclick = () => save("draft");
+  $("#ed-pub", ed).onclick = () => save("published");
+}
+
+/* show freshly uploaded pictures until GitHub Pages serves them */
+document.addEventListener("error", e => { const t = e.target; if(t.tagName === "IMG"){ const src = t.getAttribute("src"); if(window._previews[src]) t.src = window._previews[src]; } }, true);
+
+/* ---------- café menu: every visit starts by choosing a cup ---------- */
+const DRINKS = [
+  {id: "strawberry", name: "Strawberry Milk Latte", line: "for the soft, sweet days", pair: "diary", top: "#f6dfe0", bot: "#e9aab3", rim: "#fbf1f0", drink: "#e88f9c", pour: "#e88f9c", art: "heart"},
+  {id: "ube", name: "Ube Cloud Latte", line: "for dreamy, faraway thoughts", pair: "thoughts", top: "#e9e1f3", bot: "#b8a6d9", rim: "#f6f1fb", drink: "#a98ccf", pour: "#a98ccf", art: "cloud"},
+  {id: "honey", name: "Honey Oat Latte", line: "for slow, quiet mornings", pair: "daily", top: "#f7ecd8", bot: "#e3c08e", rim: "#fcf6ea", drink: "#d9b17e", pour: "#c8955c", art: "honey"},
+  {id: "matcha", name: "Matcha Meadow Latte", line: "for focused, getting-things-done days", pair: "howto", top: "#e6eedb", bot: "#a9bb88", rim: "#f4f8ee", drink: "#9fb86f", pour: "#86a35a", art: "leaf"},
+  {id: "flan", name: "Leche Flan Latte", line: "for when you need something sweet", pair: "all", top: "#f8e8d6", bot: "#d9a676", rim: "#fcf3e9", drink: "#c99368", pour: "#a8693f", art: "flan"},
+  {id: "barako", name: "Kapeng Barako", line: "strong and honest, like a good talk", pair: "all", top: "#efe4dc", bot: "#9c7564", rim: "#f8f1ec", drink: "#4a2c22", pour: "#3b2219", art: "crema"}
+];
+const PAIRS = {diary: "dear diary pages", thoughts: "thoughts", daily: "daily entries", howto: "how-tos", all: "anything on the shelf"};
+let mugN = 0;
+function mugSvg(d, cls = "mug"){
+  const n = ++mugN, g = "mg" + n;
+  const art = {
+    heart: `<path d="M60 40c-6-6-14-1-10 4 3 4 10 7 10 7s7-3 10-7c4-5-4-10-10-4Z" fill="#fff6f4"/>`,
+    leaf: `<path d="M60 46c-14-2-16-10-6-12 2 4 4 4 6 6 2-2 4-2 6-6 10 2 8 10-6 12Z" fill="#f7f9ef"/><path d="M60 47V35" stroke="#9fb86f" stroke-width="1.2"/>`,
+    honey: `<path d="M38 38q5 6 10 0t10 0 10 0 10 0" fill="none" stroke="#f3c14b" stroke-width="2.6" stroke-linecap="round"/><circle cx="74" cy="44" r="2.4" fill="#f3c14b"/>`,
+    crema: `<ellipse cx="60" cy="39" rx="26" ry="5" fill="none" stroke="#a87553" stroke-width="2" opacity=".8"/><circle cx="68" cy="38" r="1.6" fill="#c99a72"/><circle cx="52" cy="41" r="1.1" fill="#c99a72"/>`,
+    cloud: `<g fill="#fffaff"><circle cx="48" cy="32" r="9"/><circle cx="60" cy="27" r="11"/><circle cx="72" cy="32" r="9"/><ellipse cx="60" cy="36" rx="22" ry="6"/></g><path d="M58 14l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6Z" fill="#f3c66b"/><path d="M47 28q4-5 8 0" fill="none" stroke="#e7a2a9" stroke-width="1.6" stroke-linecap="round"/>`,
+    flan: `<path d="M48 22h24l3 14H45Z" fill="#f2c776"/><path d="M48 22h24l1 5H47Z" fill="#a8622f"/><path d="M50 27q2 4 4 0M60 27q2 5 4 0" fill="#a8622f"/>`
+  }[d.art] || "";
+  return `<svg class="${cls}" viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d.rim}"/><stop offset=".42" stop-color="${d.top}"/><stop offset=".62" stop-color="${d.bot}"/><stop offset="1" stop-color="${d.bot}"/></linearGradient></defs>
+    <ellipse cx="60" cy="104" rx="40" ry="5" fill="rgba(120,60,60,.12)"/>
+    <path d="M97 50c19-4 21 30-3 30" fill="none" stroke="${d.bot}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M18 38c-1 30 6 58 22 64h40c16-6 23-34 22-64Z" fill="url(#${g})"/>
+    <path d="M24 70c8 5 14-3 22 2s14-3 22 1 14-2 22-3" fill="none" stroke="${d.rim}" stroke-width="2" opacity=".55"/>
+    <ellipse cx="60" cy="38" rx="42" ry="10" fill="${d.rim}"/>
+    <ellipse class="surf" cx="60" cy="39" rx="36" ry="7.6" fill="${d.drink}"/>
+    <g class="art">${art}</g></svg>`;
+}
+const steamSvg = `<svg class="steam" viewBox="0 0 110 90" aria-hidden="true"><path d="M30 86c-12-14 12-22 0-38s10-26 2-40"/><path d="M56 86c-12-14 12-22 0-38s10-26 2-40"/><path d="M82 86c-12-14 12-22 0-38s10-26 2-40"/></svg>`;
+const getCup = () => { try { return JSON.parse(sessionStorage.getItem("blog-cup") || "null"); } catch(e){ return null; } };
+const setCup = v => { try { v ? sessionStorage.setItem("blog-cup", JSON.stringify(v)) : sessionStorage.removeItem("blog-cup"); } catch(e){} };
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function openCafe(){
+  document.querySelector(".cafe")?.remove();
+  const S = DATA.site, el = document.createElement("div");
+  el.className = "cafe"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Choose your coffee");
+  el.innerHTML = `<div class="menu">
+    <svg class="doodle" style="left:6%;top:120px;width:46px;height:30px"><use href="#bow"></use></svg>
+    <svg class="doodle" style="right:7%;top:96px;width:22px;height:22px;color:#e7a2a9"><use href="#sparkle"></use></svg>
+    <svg class="doodle" style="right:4%;top:46%;width:34px;height:34px;opacity:.6"><use href="#flower"></use></svg>
+    <svg class="doodle" style="left:2.5%;top:58%;width:24px;height:60px;opacity:.7"><use href="#sprig"></use></svg>
+    <div class="menu-head">
+      <svg class="ribbon" viewBox="0 0 64 44" aria-hidden="true"><path d="M32 22C22 5 4 4 6 16s18 11 26 6c8 5 24 6 26-6S42 5 32 22Z" fill="#f4c3c6" stroke="#d98d95" stroke-width="1.4"/><path d="M29 25 20 41l10-5M35 25l9 16-10-5" fill="#f4c3c6" stroke="#d98d95" stroke-width="1.4"/><circle cx="32" cy="22" r="5" fill="#e7a2a9"/><g fill="#fff"><circle cx="16" cy="14" r="1.3"/><circle cx="48" cy="14" r="1.3"/><circle cx="22" cy="19" r="1"/><circle cx="42" cy="19" r="1"/></g></svg>
+      <h1>${esc(S.title)}</h1>
+      ${imgSrc(S.photo) ? `<div class="barista"><img src="${esc(imgSrc(S.photo))}" alt="Joy"><span class="bubble">hi, i'm joy! i'll be your barista today ♡</span></div>` : ""}
+      <h2>Menu <svg><use href="#heart"></use></svg> pick your cup</h2>
+      <span class="ask">a little café &amp; reading corner. grab a drink, then stay for a page or two.</span>
+    </div>
+    <div class="drinks">${DRINKS.map(d => `<button class="drink" type="button" data-id="${d.id}">${mugSvg(d)}<b>${esc(d.name)}</b><span class="tl">${esc(d.line)}</span><span class="pair">pairs with ${esc(PAIRS[d.pair])}</span><span class="price"><svg><use href="#heart"></use></svg> on the house</span></button>`).join("")}</div>
+    <div class="brew" hidden aria-live="polite"></div>
+    <p class="menu-foot">every cup comes with a story. take your time ♡</p>
+    <div class="hearts" aria-hidden="true"></div>
+  </div>`;
+  document.body.appendChild(el);
+  document.documentElement.classList.add("cafe-open");
+  el.querySelectorAll(".drink").forEach(b => b.onclick = () => brew(el, DRINKS.find(d => d.id === b.dataset.id)));
+  if(matchMedia("(hover:hover)").matches) setTimeout(() => { el.querySelector(".drink")?.focus({preventScroll: true}); el.scrollTop = 0; }, 300);
+}
+
+function brew(el, d){
+  const box = el.querySelector(".brew"), grid = el.querySelector(".drinks");
+  grid.hidden = true; box.hidden = false;
+  box.className = "brew"; box.style.setProperty("--pc", d.pour);
+  box.innerHTML = `<div class="stage"><span class="pour"></span>${mugSvg(d)}${steamSvg}</div>
+    <p class="status">grinding the beans…</p><div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="acts"><p class="note">your ${esc(d.name.toLowerCase())} pairs well with ${esc(PAIRS[d.pair])}. sip slowly ♡</p>
+      <button class="go" type="button">take it to my reading table <svg viewBox="0 0 24 24"><use href="#arr"></use></svg></button>
+      <button class="again" type="button">choose another drink</button></div>`;
+  box.querySelector(".pour").style.background = d.pour;
+  const steps = ["grinding the beans…", "pouring it in…", "a little latte art…", `your ${d.name.toLowerCase()} is ready ♡`];
+  const st = box.querySelector(".status"), dots = box.querySelectorAll(".dots i");
+  const t = reduceMotion ? 120 : 850;
+  requestAnimationFrame(() => box.classList.add("brewing"));
+  steps.forEach((s, i) => setTimeout(() => { st.textContent = s; dots.forEach((x, k) => x.classList.toggle("on", k <= i)); if(i === steps.length - 1){ box.classList.add("ready"); box.querySelector(".go").focus({preventScroll: true}); } }, i * t));
+  box.querySelector(".again").onclick = () => { box.hidden = true; box.innerHTML = ""; grid.hidden = false; grid.querySelector(`[data-id="${d.id}"]`)?.focus(); };
+  box.querySelector(".go").onclick = () => serve(el, d, box.querySelector(".stage .mug"));
+}
+
+function serve(el, d, fromMug){
+  setCup({id: d.id});
+  const cup = mountCup(d);
+  cup.hidden = true;
+  const to = cup.querySelector(".mug");
+  if(!reduceMotion && fromMug){
+    cup.hidden = false; cup.style.visibility = "hidden";
+    const a = fromMug.getBoundingClientRect(), b = to.getBoundingClientRect();
+    const fly = fromMug.cloneNode(true); fly.classList.add("flycup");
+    Object.assign(fly.style, {left: a.left + "px", top: a.top + "px", width: a.width + "px", height: a.height + "px"});
+    document.body.appendChild(fly);
+    requestAnimationFrame(() => requestAnimationFrame(() => { fly.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`; }));
+    setTimeout(() => { fly.remove(); cup.style.visibility = ""; }, 950);
+  } else cup.hidden = false;
+  el.classList.add("bye");
+  document.documentElement.classList.remove("cafe-open");
+  setTimeout(() => el.remove(), 650);
+  setTimeout(() => toast(`enjoy your ${d.name.toLowerCase()} ♡`), 500);
+}
+
+let cupEl = null, cupLevel = 1;
+function mountCup(d){
+  cupEl?.remove();
+  cupEl = document.createElement("div"); cupEl.className = "cup";
+  cupEl.innerHTML = `<div class="tip" hidden><b>${esc(d.name)}</b><span class="lv"></span><div class="row"><button type="button" data-a="refill">refill</button><button type="button" data-a="change">change drink</button></div></div>
+    <button type="button" aria-label="Your ${esc(d.name)}. Tap for options">${steamSvg}${mugSvg(d)}</button>`;
+  document.body.appendChild(cupEl);
+  const tip = cupEl.querySelector(".tip");
+  cupEl.querySelector(":scope>button").onclick = () => { tip.hidden = !tip.hidden; updateCup(); };
+  tip.querySelector('[data-a="refill"]').onclick = () => { cupLevel = 1; sipBase = scrollY; updateCup(); tip.hidden = true; toast("fresh refill ♡"); };
+  tip.querySelector('[data-a="change"]').onclick = () => { tip.hidden = true; openCafe(); };
+  cupLevel = 1; sipBase = scrollY; updateCup();
+  return cupEl;
+}
+/* the cup empties slowly as you read, and refills when you open a new entry */
+let sipBase = 0, sipTick = 0;
+function updateCup(){
+  if(!cupEl) return;
+  cupEl.style.setProperty("--lv", cupLevel.toFixed(3));
+  cupEl.style.setProperty("--st", cupLevel > .08 ? 1 : 0);
+  const lv = cupEl.querySelector(".lv");
+  if(lv) lv.textContent = cupLevel > .08 ? `${Math.round(cupLevel * 100)}% left · it sips itself as you read` : "all gone! want a refill?";
+}
+addEventListener("scroll", () => {
+  if(!cupEl || sipTick) return;
+  sipTick = requestAnimationFrame(() => {
+    sipTick = 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const read = Math.max(0, scrollY - sipBase) / max;
+    const nl = Math.max(0, Math.min(cupLevel, 1 - read * .9));
+    if(nl < cupLevel){ const was = cupLevel; cupLevel = nl; updateCup(); if(was > .08 && nl <= .08) toast("you finished your cup ♡ tap it for a refill"); }
+  });
+}, {passive: true});
+addEventListener("hashchange", () => { if(cupEl && route().post){ cupLevel = 1; sipBase = 0; setTimeout(updateCup, 50); } });
+
+function startCafe(){
+  const c = getCup(), d = c && DRINKS.find(x => x.id === c.id);
+  if(d) mountCup(d); else openCafe();
+}
+
+/* ---------- start ---------- */
+(async () => {
+  render();
+  await loadPosts();
+  startCafe();
+  initArtifact();
+  checkWriteHash();
+  if(savedGH && savedGH.token && !onClaude){ GH = savedGH; owner = true; document.body.classList.add("owner"); refreshFromRepo().then(render); }
+  render();
+})();
+</script></body></html>
+</body>
+</html>

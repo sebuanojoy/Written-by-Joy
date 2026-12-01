@@ -1,0 +1,178 @@
+{
+  "site": {
+    "title": "Written by Joy",
+    "tagline": "little pages for the days i want to remember",
+    "topline": "small days, written down",
+    "sticky": "writing down the small days, one page at a time!",
+    "about": "a Broadcasting grad, aspiring virtual assistant and storyteller from Bulacan. i write to remember the small days.",
+    "photo": "images/joy.jpg",
+    "currently": [
+      {
+        "k": "reading",
+        "v": "New Moon (from the Twilight Saga)"
+      }
+    ],
+    "playlist": {
+      "t": "",
+      "u": ""
+    },
+    "note": "even the small days count.",
+    "home": "https://sebuanojoy.github.io/joy-va-portfolio",
+    "links": [
+      {
+        "t": "VA portfolio",
+        "s": "admin & social media support",
+        "u": "https://sebuanojoy.github.io/joy-va-portfolio"
+      },
+      {
+        "t": "media portfolio",
+        "s": "voice, video & words",
+        "u": "https://sebuanojoy.github.io/her-portfolio"
+      }
+    ],
+    "email": "sebuanojoy@gmail.com",
+    "formKey": "0615002e-4fca-4f21-8f22-2afe3b9413ef",
+    "tags": [
+      "broadcasting grad",
+      "virtual assistant",
+      "storyteller",
+      "bulacan, ph"
+    ],
+    "facts": [
+      "i graduated Magna Cum Laude in Broadcasting from Bulacan State University.",
+      "i write stories on Wattpad too, both creative pieces and news.",
+      "i'm diamond rank in Valorant. wanna queue sometime?",
+      "ice cream is my answer to the philippine heat. cheese, chocolate or vanilla, all of it.",
+      "my playlist jumps from opm to kpop to anime openings.",
+      "my comfort reads: To All the Boys I’ve Loved Before and The Hunger Games.",
+      "in college i was a head writer, a producer, a researcher and even a showbiz news anchor.",
+      "i won best scriptwriter at our school press conference back in 2019.",
+      "i've worked on documentaries like “Ang Tanging Ina” and “Padaluyin”.",
+      "i was named Top 1 Outstanding Student at the Baburugingling Awards 2024.",
+      "i always have room for one more book or game recommendation.",
+      "i have a little girl named Candince. she's so prettty like me.",
+      "i do singing and acting sometimes. do you think i'll be a good singer and an actress someday? maybe worth a shot."
+    ],
+    "favs": [
+      {
+        "k": "reads",
+        "t": "favorite reads",
+        "b": "to all the boys i've loved before and the hunger games. i write on wattpad too!"
+      },
+      {
+        "k": "game",
+        "t": "favorite game",
+        "b": "valorant! i'm diamond rank and i love playing with friends. wanna queue?"
+      },
+      {
+        "k": "food",
+        "t": "favorite treat",
+        "b": "ice cream on a hot philippine day. cheese, chocolate, vanilla, name it!"
+      },
+      {
+        "k": "music",
+        "t": "favorite music",
+        "b": "opm, kpop, western songs, even anime openings. let's jam sometime!"
+      }
+    ],
+    "wins": [
+      {
+        "t": "magna cum laude",
+        "s": "bulacan state university",
+        "y": "2026"
+      },
+      {
+        "t": "dean's lister",
+        "s": "bulacan state university",
+        "y": "2025"
+      },
+      {
+        "t": "top 1 outstanding student",
+        "s": "baburugingling awards",
+        "y": "2024"
+      },
+      {
+        "t": "best psa award",
+        "s": "baburugingling awards",
+        "y": "2024"
+      },
+      {
+        "t": "top 5 midya ng bayan",
+        "s": "baburugingling awards",
+        "y": "2024"
+      },
+      {
+        "t": "president's lister",
+        "s": "bulacan state university",
+        "y": "2023"
+      },
+      {
+        "t": "best scriptwriter",
+        "s": "school press conference",
+        "y": "2019"
+      },
+      {
+        "t": "best technical head",
+        "s": "district press conference",
+        "y": "2019"
+      }
+    ],
+    "story": [
+      {
+        "y": "2019",
+        "t": "creative committee head, and best scriptwriter at our school press conference."
+      },
+      {
+        "y": "2023–24",
+        "t": "college productions: documentaries, short films, a music video and a radio drama."
+      },
+      {
+        "y": "2025",
+        "t": "interned at the philippine information agency in bulacan."
+      },
+      {
+        "y": "2026",
+        "t": "graduated magna cum laude, then worked as an admin assistant iii at dict."
+      },
+      {
+        "y": "now",
+        "t": "a virtual assistant and storyteller, writing little pages here."
+      }
+    ],
+    "quotes": [
+      {
+        "q": "You write with passion and love.",
+        "n": "Prof. Glenn Reynon, PhD"
+      },
+      {
+        "q": "Don't let the fire in you burn out.",
+        "n": "Prof. Alfonso Delos Santos"
+      }
+    ]
+  },
+  "posts": [
+    {
+      "id": "welcome",
+      "slug": "welcome-to-my-journal",
+      "title": "Welcome to my journal!",
+      "cat": "diary",
+      "date": "2026-11-30",
+      "mood": "excited",
+      "cover": "",
+      "status": "published",
+      "body": "<p>Hi, I'm Joy. Welcome to my personal blog! This is the corner of the internet where I write things down: how my days go, the small lessons I pick up at work, step-by-step guides for things I've figured out, and the thoughts that don't fit anywhere else.</p><p>You'll find four kinds of entries here:</p><ul><li><strong>Daily entries</strong> — short notes on what today looked like.</li><li><strong>How-tos</strong> — practical guides, mostly from my work as a virtual assistant and a storyteller.</li><li><strong>Thoughts</strong> — longer pieces on things I want to talk about.</li><li><strong>Dear diary</strong> — the softer, more personal pages.</li></ul><blockquote>Write it down. Even the small days count.</blockquote><p>Thanks for stopping by. Pull up a chair and stay a while. I hope you'll find peace here with me.</p>",
+      "updated": 1796106477029
+    },
+    {
+      "id": "howto-publish",
+      "slug": "how-i-post-on-this-blog",
+      "title": "How I post on this blog (a note to myself)",
+      "cat": "howto",
+      "date": "2026-11-29",
+      "mood": "",
+      "cover": "",
+      "status": "draft",
+      "body": "<p>This draft is only visible in Write mode. It's a reminder of how posting works.</p><h2>Writing a new entry</h2><ol><li>Scroll to the bottom of the blog and tap <strong>Write</strong>.</li><li>Unlock with my GitHub username, repository name and GitHub key.</li><li>Tap <strong>New entry</strong>, pick the entry type, and start writing.</li><li>Tap <strong>Publish</strong>. The post goes live for everyone in about a minute.</li></ol><h2>Good to know</h2><ul><li><strong>Save as draft</strong> keeps an entry hidden from visitors.</li><li>Unsaved writing is kept on this device, so closing the editor by accident is fine.</li><li>Tap <strong>Lock</strong> when I'm on a shared computer.</li></ul><p>Delete this note whenever I like.</p>"
+    }
+  ]
+}
